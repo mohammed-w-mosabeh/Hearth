@@ -1,0 +1,17 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Calculating upgrade...
+The following packages have been kept back:
+  upd-adds upd-blocked upd-mid upd-removes
+The following packages will be upgraded:
+  upd-held upd-phased upd-pinned upd-plain
+4 upgraded, 0 newly installed, 0 to remove and 4 not upgraded.
+Inst upd-held [1.0] (2.0 Itest:trixie [all])
+Inst upd-phased [1.0] (2.0 Itest:trixie [all])
+Inst upd-pinned [1.0] (2.0 Itest:trixie [all])
+Inst upd-plain [1.0] (2.0 Itest:trixie [all])
+Conf upd-held (2.0 Itest:trixie [all])
+Conf upd-phased (2.0 Itest:trixie [all])
+Conf upd-pinned (2.0 Itest:trixie [all])
+Conf upd-plain (2.0 Itest:trixie [all])

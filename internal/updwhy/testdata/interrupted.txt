@@ -1,0 +1,24 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Calculating upgrade...
+The following upgrades have been deferred due to phasing:
+  upd-phased
+The following packages have been kept back:
+  upd-adds upd-blocked upd-mid upd-removes
+The following packages will be upgraded:
+  upd-held upd-pinned upd-plain
+3 upgraded, 0 newly installed, 0 to remove and 5 not upgraded.
+1 not fully installed or removed.
+Inst upd-held [1.0] (2.0 Itest:trixie [all])
+Inst upd-pinned [1.0] (2.0 Itest:trixie [all])
+Inst upd-plain [1.0] (2.0 Itest:trixie [all])
+Conf upd-held (2.0 Itest:trixie [all])
+Conf upd-pinned (2.0 Itest:trixie [all])
+Conf upd-plain (2.0 Itest:trixie [all])
+Conf upd-broken (1  [all])
+The following packages are only half configured, probably due to problems
+configuring them the first time.  The configuration should be retried using
+dpkg --configure <package> or the configure menu option in dselect:
+ upd-broken           x
+

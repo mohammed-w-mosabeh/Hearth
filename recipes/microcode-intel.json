@@ -1,0 +1,27 @@
+{
+  "id": "microcode-intel",
+  "version": 1,
+  "title": "Install Intel's processor microcode updates",
+  "match": {
+    "distro": "debian>=12"
+  },
+  "symptom": {
+    "probe": "drivers",
+    "finding": "microcode_missing",
+    "package": "intel-microcode"
+  },
+  "risk": "system",
+  "takes": "reboot",
+  "steps": [
+    {
+      "package_install": {
+        "name": "intel-microcode"
+      }
+    }
+  ],
+  "verify_probe": "drivers",
+  "sources": [
+    "https://packages.debian.org/stable/intel-microcode",
+    "https://wiki.debian.org/Microcode"
+  ]
+}

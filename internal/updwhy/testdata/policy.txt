@@ -1,0 +1,85 @@
+upd-plain:
+  Installed: 1.0
+  Candidate: 2.0
+  Version table:
+     2.0 500
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+ *** 1.0 500
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+        100 /var/lib/dpkg/status
+upd-sec:
+  Installed: 1.0
+  Candidate: 1.1
+  Version table:
+     1.1 500
+        500 http://127.0.0.1:8199/security trixie-security/main amd64 Packages
+ *** 1.0 500
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+        100 /var/lib/dpkg/status
+upd-held:
+  Installed: 1.0
+  Candidate: 2.0
+  Version table:
+     2.0 500
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+ *** 1.0 500
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+        100 /var/lib/dpkg/status
+upd-pinned:
+  Installed: 1.0
+  Candidate: 1.0
+  Version table:
+     2.0 500
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+ *** 1.0 1001
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+        100 /var/lib/dpkg/status
+upd-back:
+  Installed: 1.0
+  Candidate: 1.0
+  Version table:
+     2.0 100
+        100 http://127.0.0.1:8199/back trixie-backports/main amd64 Packages
+ *** 1.0 500
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+        100 /var/lib/dpkg/status
+upd-hand:
+  Installed: 1.0
+  Candidate: 1.0
+  Version table:
+ *** 1.0 100
+        100 /var/lib/dpkg/status
+upd-phased:
+  Installed: 1.0
+  Candidate: 2.0
+  Version table:
+     2.0 500 (phased 1%)
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+ *** 1.0 500 (phased 1%)
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+        100 /var/lib/dpkg/status
+upd-next:
+  Installed: 1.0
+  Candidate: 1.0
+  Version table:
+ *** 1.0 500
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+        100 /var/lib/dpkg/status
+upd-blocked:
+  Installed: 1.0
+  Candidate: 2.0
+  Version table:
+     2.0 500
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+ *** 1.0 500
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+        100 /var/lib/dpkg/status
+upd-adds:
+  Installed: 1.0
+  Candidate: 2.0
+  Version table:
+     2.0 500
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+ *** 1.0 500
+        500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+        100 /var/lib/dpkg/status

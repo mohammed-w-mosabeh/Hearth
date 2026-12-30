@@ -1,0 +1,22 @@
+[Unit]
+Description=Hearth: install or remove the packages of a hardware fix
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# Started only by hearth-fixd and hearth-tabib, for a Tabib fix or its undo
+# (docs/specs/hissa-tabib.md 5.7, SECURITY S26).
+ConditionPathExists=/var/lib/hearth/tabib/apt.args
+
+[Service]
+Type=oneshot
+# One line of fixed options and checked package names, written by the
+# helper just before the start. systemd splits $APT_ARGS into words; no
+# shell is involved.
+EnvironmentFile=/var/lib/hearth/tabib/apt.args
+ExecStart=/usr/bin/apt-get $APT_ARGS
+StandardOutput=journal
+StandardError=journal
+Environment=LC_ALL=C DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l
+TimeoutStartSec=18min
+# dpkg runs the packages' maintainer scripts as root, and those may touch
+# any part of the system, so the usual sandbox would break them. What
+# bounds this unit is the helper's check: only packages of the
+# distribution, and a removal takes only what a fix installed.

@@ -1,0 +1,395 @@
+# nfpm config for the hearth .deb (`make deb`). VERSION comes from the Makefile.
+name: hearth
+arch: amd64
+platform: linux
+version: ${VERSION}
+version_schema: none
+section: admin
+priority: optional
+maintainer: Mohammed Mosabeh <219109774+mohammed-w-mosabeh@users.noreply.github.com>
+description: |
+  Local-first system manager and monitor for a single Debian machine.
+  Monitors resources and manages apps, services, Docker, packages and more
+  from a browser UI served on 127.0.0.1 only.
+homepage: https://github.com/mohammed-w-mosabeh/hearth
+license: Apache-2.0
+
+depends:
+  - systemd
+  - xdg-utils
+  - polkitd
+  - passwd
+  # App backups (SECURITY S12d): tar --zstd runs zstd.
+  - zstd
+
+# Disk health on the Disks page; without it the page says what to install.
+recommends:
+  - smartmontools
+
+# Which services run old libraries. Only a suggestion: its apt hook changes
+# what an upgrade does.
+# Lynis: the audit on the Security page, which says how to install it.
+# restic and rclone: the Backups page, which offers to install them.
+suggests:
+  - needrestart
+  - lynis
+  - restic
+  - rclone
+  - samba
+  - smbclient
+
+contents:
+  - src: LICENSE
+    dst: /usr/share/doc/hearth/copyright
+    file_info:
+      mode: 0644
+  - src: NOTICE
+    dst: /usr/share/doc/hearth/NOTICE
+    file_info:
+      mode: 0644
+  - src: THIRD_PARTY_NOTICES.md
+    dst: /usr/share/doc/hearth/THIRD_PARTY_NOTICES.md
+    file_info:
+      mode: 0644
+  - src: web/src/assets/fonts/LICENSE.txt
+    dst: /usr/share/doc/hearth/LICENSE.ibm-plex-sans-arabic.txt
+    file_info:
+      mode: 0644
+  - src: bin/hearthd
+    dst: /usr/bin/hearthd
+    file_info:
+      mode: 0755
+      owner: root
+      group: root
+  - src: bin/hearth
+    dst: /usr/bin/hearth
+    file_info:
+      mode: 0755
+      owner: root
+      group: root
+  - src: bin/hearth-broker
+    dst: /usr/bin/hearth-broker
+    file_info:
+      mode: 0755
+      owner: root
+      group: root
+  # Hissa and Tabib helpers (docs/specs/hissa-tabib.md, SECURITY S26).
+  - src: bin/hearth-netd
+    dst: /usr/bin/hearth-netd
+    file_info:
+      mode: 0755
+      owner: root
+      group: root
+  - src: bin/hearth-fixd
+    dst: /usr/bin/hearth-fixd
+    file_info:
+      mode: 0755
+      owner: root
+      group: root
+  # Sends one typed command to a helper and prints the reply; no privilege
+  # of its own (the sockets' group decides).
+  - src: bin/hearth-helperctl
+    dst: /usr/bin/hearth-helperctl
+    file_info:
+      mode: 0755
+      owner: root
+      group: root
+  # Goes back to a restore point from a terminal or in place of the system.
+  - src: bin/hearth-rescue
+    dst: /usr/bin/hearth-rescue
+    file_info:
+      mode: 0755
+      owner: root
+      group: root
+  # Tabib's command line for a terminal; run by hand, as root for the
+  # kernel log and to undo fixes without Hearth.
+  - src: bin/hearth-tabib
+    dst: /usr/bin/hearth-tabib
+    file_info:
+      mode: 0755
+      owner: root
+      group: root
+  - src: packaging/systemd/hearth-netd.service
+    dst: /usr/lib/systemd/system/hearth-netd.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-fixd.socket
+    dst: /usr/lib/systemd/system/hearth-fixd.socket
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-fixd.service
+    dst: /usr/lib/systemd/system/hearth-fixd.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-fix-initramfs.service
+    dst: /usr/lib/systemd/system/hearth-fix-initramfs.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-fix-hwdb.service
+    dst: /usr/lib/systemd/system/hearth-fix-hwdb.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-fix-udev.service
+    dst: /usr/lib/systemd/system/hearth-fix-udev.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-fix-sysfs.service
+    dst: /usr/lib/systemd/system/hearth-fix-sysfs.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-fix-apt.service
+    dst: /usr/lib/systemd/system/hearth-fix-apt.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-fix-grub.service
+    dst: /usr/lib/systemd/system/hearth-fix-grub.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-fix-grub-once.service
+    dst: /usr/lib/systemd/system/hearth-fix-grub-once.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-fix-grub-clear.service
+    dst: /usr/lib/systemd/system/hearth-fix-grub-clear.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-fix-sdboot.service
+    dst: /usr/lib/systemd/system/hearth-fix-sdboot.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-fix-sdboot-once.service
+    dst: /usr/lib/systemd/system/hearth-fix-sdboot-once.service
+    file_info:
+      mode: 0644
+  # hearth-fixd can write only in folders that exist when it starts.
+  - dst: /etc/default/grub.d
+    type: dir
+    file_info:
+      mode: 0755
+  - dst: /etc/kernel/install.d
+    type: dir
+    file_info:
+      mode: 0755
+  - dst: /etc/modprobe.d
+    type: dir
+    file_info:
+      mode: 0755
+  - dst: /etc/udev/hwdb.d
+    type: dir
+    file_info:
+      mode: 0755
+  - dst: /etc/udev/rules.d
+    type: dir
+    file_info:
+      mode: 0755
+  - dst: /etc/libinput
+    type: dir
+    file_info:
+      mode: 0755
+  - dst: /etc/wireplumber/wireplumber.conf.d
+    type: dir
+    file_info:
+      mode: 0755
+  - dst: /etc/tmpfiles.d
+    type: dir
+    file_info:
+      mode: 0755
+  - dst: /etc/hearth/tabib/recipes
+    type: dir
+    file_info:
+      mode: 0755
+  - src: packaging/sysusers.d/hearth.conf
+    dst: /usr/lib/sysusers.d/hearth.conf
+    file_info:
+      mode: 0644
+  - src: packaging/tmpfiles.d/hearth.conf
+    dst: /usr/lib/tmpfiles.d/hearth.conf
+    file_info:
+      mode: 0644
+  - src: packaging/logrotate/hearth
+    dst: /etc/logrotate.d/hearth
+    type: config|noreplace
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-broker.socket
+    dst: /usr/lib/systemd/system/hearth-broker.socket
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-broker.service
+    dst: /usr/lib/systemd/system/hearth-broker.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-needrestart.service
+    dst: /usr/lib/systemd/system/hearth-needrestart.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-space-scan.service
+    dst: /usr/lib/systemd/system/hearth-space-scan.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-space-apt@.service
+    dst: /usr/lib/systemd/system/hearth-space-apt@.service
+  # The config history (SECURITY S29).
+  - src: packaging/systemd/hearth-config-snapshot.service
+    dst: /usr/lib/systemd/system/hearth-config-snapshot.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-config-snapshot.timer
+    dst: /usr/lib/systemd/system/hearth-config-snapshot.timer
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-config-check.service
+    dst: /usr/lib/systemd/system/hearth-config-check.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-config-undo.service
+    dst: /usr/lib/systemd/system/hearth-config-undo.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-point.service
+    dst: /usr/lib/systemd/system/hearth-point.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-point-plan.service
+    dst: /usr/lib/systemd/system/hearth-point-plan.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-point-rollback.service
+    dst: /usr/lib/systemd/system/hearth-point-rollback.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-point-health.service
+    dst: /usr/lib/systemd/system/hearth-point-health.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-full-plan.service
+    dst: /usr/lib/systemd/system/hearth-full-plan.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-full.service
+    dst: /usr/lib/systemd/system/hearth-full.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-full-restore.service
+    dst: /usr/lib/systemd/system/hearth-full-restore.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-system-backup.service
+    dst: /usr/lib/systemd/system/hearth-system-backup.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-system-backup.timer
+    dst: /usr/lib/systemd/system/hearth-system-backup.timer
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/var-lib-hearth-points-debs.mount
+    dst: /usr/lib/systemd/system/var-lib-hearth-points-debs.mount
+    file_info:
+      mode: 0644
+  - src: packaging/grub/42_hearth_rescue
+    dst: /etc/grub.d/42_hearth_rescue
+    type: config
+    file_info:
+      mode: 0755
+  - src: packaging/lib/apt-hook
+    dst: /usr/lib/hearth/apt-hook
+    file_info:
+      mode: 0755
+  - src: packaging/systemd/hearth-updates-repair.service
+    dst: /usr/lib/systemd/system/hearth-updates-repair.service
+    file_info:
+      mode: 0644
+  - src: packaging/apt/20hearth
+    dst: /etc/apt/apt.conf.d/20hearth
+    type: config
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-space-ghost.service
+    dst: /usr/lib/systemd/system/hearth-space-ghost.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-lynis.service
+    dst: /usr/lib/systemd/system/hearth-lynis.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-compose.service
+    dst: /usr/lib/systemd/system/hearth-compose.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-stack@.service
+    dst: /usr/lib/systemd/system/hearth-stack@.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-backup@.service
+    dst: /usr/lib/systemd/system/hearth-backup@.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-backup-scheduled@.service
+    dst: /usr/lib/systemd/system/hearth-backup-scheduled@.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-restore@.service
+    dst: /usr/lib/systemd/system/hearth-restore@.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-pathcheck.socket
+    dst: /usr/lib/systemd/system/hearth-pathcheck.socket
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-pathcheck@.service
+    dst: /usr/lib/systemd/system/hearth-pathcheck@.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-samba.socket
+    dst: /usr/lib/systemd/system/hearth-samba.socket
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-samba@.service
+    dst: /usr/lib/systemd/system/hearth-samba@.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-sambashare@.service
+    dst: /usr/lib/systemd/system/hearth-sambashare@.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-ufw.service
+    dst: /usr/lib/systemd/system/hearth-ufw.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-archive@.service
+    dst: /usr/lib/systemd/system/hearth-archive@.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-restore-leftovers@.service
+    dst: /usr/lib/systemd/system/hearth-restore-leftovers@.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-purge@.service
+    dst: /usr/lib/systemd/system/hearth-purge@.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-removed-clean.service
+    dst: /usr/lib/systemd/system/hearth-removed-clean.service
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearth-removed-clean.timer
+    dst: /usr/lib/systemd/system/hearth-removed-clean.timer
+    file_info:
+      mode: 0644
+  - src: packaging/polkit/org.hearth.policy
+    dst: /usr/share/polkit-1/actions/org.hearth.policy
+    file_info:
+      mode: 0644
+  - src: packaging/systemd/hearthd.service
+    dst: /usr/lib/systemd/user/hearthd.service
+    file_info:
+      mode: 0644
+  - src: packaging/desktop/hearth.desktop
+    dst: /usr/share/applications/hearth.desktop
+    file_info:
+      mode: 0644
+
+scripts:
+  postinstall: packaging/scripts/postinstall.sh
+  preremove: packaging/scripts/preremove.sh
+  postremove: packaging/scripts/postremove.sh

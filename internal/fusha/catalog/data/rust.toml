@@ -1,0 +1,21 @@
+[[cache]]
+id = "rust.cargo-registry"
+name = "Cargo downloads"
+ecosystem = "rust"
+category = "cache"
+paths = [
+  "${CARGO_HOME:-$HOME/.cargo}/registry/cache",
+  "${CARGO_HOME:-$HOME/.cargo}/registry/src",
+  "${CARGO_HOME:-$HOME/.cargo}/git/db",
+  "${CARGO_HOME:-$HOME/.cargo}/git/checkouts",
+]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["cargo", "rustc", "rust-analyzer"]
+restore_hint = "Cargo downloads crates again at the next build."
+note = "cargo clean gc exists only on nightly."
+source = "https://github.com/rust-lang/cargo/blob/master/doc/book/src/guide/cargo-home.md"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "cargo 1.97.0"

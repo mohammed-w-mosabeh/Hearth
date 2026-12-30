@@ -1,0 +1,8 @@
+Err:1 http://127.0.0.1:8198/x trixie InRelease
+  Could not connect to 127.0.0.1:8198 (127.0.0.1). - connect (111: Connection refused)
+Err:2 http://127.0.0.1:8199/main trixie InRelease
+  Could not resolve '127.0.0.1'
+Reading package lists...
+W: Failed to fetch http://127.0.0.1:8198/x/dists/trixie/InRelease  Could not connect to 127.0.0.1:8198 (127.0.0.1). - connect (111: Connection refused)
+W: Failed to fetch http://127.0.0.1:8199/main/dists/trixie/InRelease  Could not resolve '127.0.0.1'
+W: Some index files failed to download. They have been ignored, or old ones used instead.

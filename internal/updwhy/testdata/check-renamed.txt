@@ -1,0 +1,8 @@
+Hit:1 http://127.0.0.1:8199/main trixie InRelease
+Hit:2 http://127.0.0.1:8199/security trixie-security InRelease
+Get:3 http://127.0.0.1:8199/back trixie-backports InRelease [1395 B]
+Reading package lists...
+W: Conflicting distribution: http://127.0.0.1:8199/back trixie-backports InRelease (expected trixie-backports but got other-backports)
+E: Repository 'http://127.0.0.1:8199/back trixie-backports InRelease' changed its 'Codename' value from 'trixie-backports' to 'other-backports'
+Fetched 1393 B in 0s (42.6 kB/s)
+Reading package lists...

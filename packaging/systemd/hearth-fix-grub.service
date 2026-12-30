@@ -1,0 +1,18 @@
+[Unit]
+Description=Hearth: write the GRUB menu for a hardware fix
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# Started only by hearth-fixd and hearth-tabib, for a Tabib fix that changes
+# how the machine starts, or its undo (docs/specs/hissa-tabib.md 5.7,
+# SECURITY S26).
+ConditionFileIsExecutable=/usr/sbin/update-grub
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/update-grub
+TimeoutStartSec=10min
+# update-grub runs every script in /etc/grub.d, which read the disks, may
+# mount other systems and write /boot. What bounds this unit is that it takes
+# no input: its command is fixed.
+NoNewPrivileges=yes
+PrivateNetwork=yes
+ProtectHome=yes

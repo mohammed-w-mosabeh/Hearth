@@ -1,0 +1,21 @@
+{
+  "id": "transmission",
+  "name": "Transmission",
+  "strip": ["/transmission/web", "/transmission"],
+  "inputs": [
+    {"id": "user", "optional": true},
+    {"id": "password", "secret": true, "optional": true}
+  ],
+  "headers": {"Authorization": "Basic {user}:{password}"},
+  "requests": [
+    {"path": "/transmission/rpc", "post": "{\"method\":\"session-stats\"}", "echo": "X-Transmission-Session-Id"}
+  ],
+  "fields": [
+    {"label": "download", "path": "arguments.downloadSpeed", "format": "bitrate", "scale": 8},
+    {"label": "upload", "path": "arguments.uploadSpeed", "format": "bitrate", "scale": 8},
+    {"label": "active", "path": "arguments.activeTorrentCount"},
+    {"label": "total", "path": "arguments.torrentCount"}
+  ],
+  "read_only": false,
+  "tested": "linuxserver/transmission:4.1.5-r0-ls377"
+}

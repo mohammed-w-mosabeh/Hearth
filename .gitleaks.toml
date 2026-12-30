@@ -1,0 +1,34 @@
+# gitleaks configuration: the default rules, minus two test lines that look
+# like keys and are not: a fixed fake session token, and the sample nonce of
+# RFC 6455 in a WebSocket handshake.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "fixed test values"
+regexTarget = "line"
+regexes = [
+  '''token = "0123456789abcdef"''',
+  '''Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==''',
+]
+
+[[allowlists]]
+description = "made-up secrets that tests plant to prove they are masked"
+regexTarget = "line"
+regexes = [
+  '''hunter2''',
+]
+
+[[allowlists]]
+description = "public node keys in the Tailscale fixtures, generated for the tests"
+condition = "AND"
+paths = ['''internal/tailnet/testdata/status-[0-9.]+\.json''']
+regexTarget = "line"
+regexes = ['''"(nodekey:[0-9a-f]{64})"''']
+
+[[allowlists]]
+description = "the fake private key the integration test plants"
+condition = "AND"
+paths = ['''test/itest/check\.sh''']
+regexTarget = "match"
+regexes = ['''aXRlc3RQTEFOVEVES0VZbWF0ZXJpYWw''']

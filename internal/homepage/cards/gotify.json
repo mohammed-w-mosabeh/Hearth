@@ -1,0 +1,19 @@
+{
+  "id": "gotify",
+  "name": "Gotify",
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"X-Gotify-Key": "{key}"},
+  "requests": [
+    {"path": "/application"},
+    {"path": "/message?limit=200"}
+  ],
+  "fields": [
+    {"label": "applications", "path": "", "op": "count"},
+    {"label": "messages", "from": 1, "path": "messages", "op": "count"}
+  ],
+  "help": "Clients > Create client",
+  "read_only": false,
+  "tested": "gotify/server:3.2.0"
+}

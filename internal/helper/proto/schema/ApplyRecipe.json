@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:ApplyRecipe",
+  "title": "ApplyRecipe",
+  "description": "Write a restore point, then make the changes DryRunRecipe showed; undo them all if one fails.",
+  "x-hearth-helpers": [
+    "fixd"
+  ],
+  "$defs": {
+    "args": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+        },
+        "plan": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "plan"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "fix": {
+          "type": "object",
+          "properties": {
+            "created_at": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "error": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "packages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rebooted": {
+              "type": "boolean"
+            },
+            "recipe": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "reverted_at": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "risk": {
+              "type": "string",
+              "enum": [
+                "user",
+                "system",
+                "boot"
+              ]
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "applying",
+                "trial",
+                "applied",
+                "verified",
+                "reverted",
+                "reverting",
+                "failed"
+              ]
+            },
+            "takes": {
+              "type": "string",
+              "enum": [
+                "now",
+                "login",
+                "reboot"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "user_audio": {
+              "type": "boolean"
+            },
+            "verify": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "id",
+            "recipe",
+            "version",
+            "title",
+            "risk",
+            "takes",
+            "verify",
+            "state",
+            "created_at",
+            "reverted_at",
+            "paths",
+            "packages",
+            "rebooted",
+            "user_audio",
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        "found": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "fix",
+        "found"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

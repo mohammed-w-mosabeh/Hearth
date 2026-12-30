@@ -1,0 +1,27 @@
+{
+  "id": "firmware-brcm80211",
+  "version": 1,
+  "title": "Install the firmware of Broadcom Wi-Fi cards",
+  "match": {
+    "distro": "debian>=12"
+  },
+  "symptom": {
+    "probe": "drivers",
+    "finding": "firmware_missing",
+    "package": "firmware-brcm80211"
+  },
+  "risk": "system",
+  "takes": "reboot",
+  "steps": [
+    {
+      "package_install": {
+        "name": "firmware-brcm80211"
+      }
+    }
+  ],
+  "verify_probe": "drivers",
+  "sources": [
+    "https://packages.debian.org/stable/firmware-brcm80211",
+    "https://wiki.debian.org/Firmware"
+  ]
+}

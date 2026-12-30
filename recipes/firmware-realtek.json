@@ -1,0 +1,27 @@
+{
+  "id": "firmware-realtek",
+  "version": 1,
+  "title": "Install the firmware of Realtek network and Bluetooth chips",
+  "match": {
+    "distro": "debian>=12"
+  },
+  "symptom": {
+    "probe": "drivers",
+    "finding": "firmware_missing",
+    "package": "firmware-realtek"
+  },
+  "risk": "system",
+  "takes": "reboot",
+  "steps": [
+    {
+      "package_install": {
+        "name": "firmware-realtek"
+      }
+    }
+  ],
+  "verify_probe": "drivers",
+  "sources": [
+    "https://packages.debian.org/stable/firmware-realtek",
+    "https://wiki.debian.org/Firmware"
+  ]
+}

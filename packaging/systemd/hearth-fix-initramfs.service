@@ -1,0 +1,18 @@
+[Unit]
+Description=Hearth: rebuild the initramfs for a hardware fix
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# Started only by hearth-fixd and hearth-tabib, for a Tabib fix or its undo
+# (docs/specs/hissa-tabib.md 5.7, SECURITY S26).
+ConditionFileIsExecutable=/usr/sbin/update-initramfs
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/update-initramfs -u
+TimeoutStartSec=15min
+# update-initramfs runs the hooks of every package that has one, and those
+# read all of /usr and /etc and write /boot; a sandbox would break some of
+# them silently and leave a bad initramfs. What bounds this unit is that it
+# takes no input: its command is fixed.
+NoNewPrivileges=yes
+PrivateNetwork=yes
+ProtectHome=yes

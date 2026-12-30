@@ -1,0 +1,57 @@
+[Unit]
+Description=Hearth: make or delete a full restore point
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# It may be needed many times in a row, which is no fault of its own.
+StartLimitIntervalSec=0
+# Started only by hearth-broker (docs/specs/plus.md C3, SECURITY S32).
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hearth-broker full-job
+StateDirectory=hearth hearth/points
+StateDirectoryMode=0700
+RuntimeDirectory=hearth-full
+RuntimeDirectoryMode=0700
+StandardInput=null
+StandardError=journal
+UMask=0077
+TimeoutStartSec=3h
+Environment=LC_ALL=C GOMEMLIMIT=400MiB
+Nice=10
+IOSchedulingClass=idle
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+# It reads the system and writes only into the folder with the points, on a
+# disk that it opens in its own mount namespace (SYS_ADMIN, and the devices).
+# CHOWN, FOWNER, FSETID, SETFCAP, MKNOD and DAC_OVERRIDE give the copies the
+# owners, modes, file capabilities and kinds of the originals, which is also
+# why files may be setuid here. The folder is root's alone, and the disk is
+# mounted nosuid and nodev. SYS_PTRACE: /proc/1/mountinfo.
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_CHOWN CAP_FOWNER CAP_FSETID CAP_SETFCAP CAP_MKNOD CAP_SYS_PTRACE
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelModules=yes
+SystemCallFilter=@system-service @mount
+AmbientCapabilities=
+PrivateNetwork=yes
+NoNewPrivileges=yes
+PrivateMounts=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+KeyringMode=private
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+DevicePolicy=closed
+DeviceAllow=block-* rw
+TasksMax=32
+MemoryMax=600M

@@ -1,0 +1,5 @@
+Hit:1 http://127.0.0.1:8199/main trixie InRelease
+Get:2 http://127.0.0.1:8199/main trixie/main amd64 Packages [12.2 kB]
+Fetched 12.2 kB in 0s (281 kB/s)
+Reading package lists...
+W: Skipping acquire of configured file 'contrib/binary-amd64/Packages' as repository 'http://127.0.0.1:8199/main trixie InRelease' doesn't have the component 'contrib' (component misspelt in sources.list?)

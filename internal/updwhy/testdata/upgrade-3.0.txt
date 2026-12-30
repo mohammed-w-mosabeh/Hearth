@@ -1,0 +1,23 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Calculating upgrade...
+The following upgrades have been deferred due to phasing:
+  upd-phased
+The following packages have been kept back:
+  upd-adds upd-blocked upd-held upd-mid upd-removes
+The following packages will be upgraded:
+  base-files libc-bin libc6 tzdata upd-plain upd-sec
+6 upgraded, 0 newly installed, 0 to remove and 6 not upgraded.
+Inst libc6 [2.41-12+deb13u4] (2.41-12+deb13u6 Debian-Security:13/stable-security [amd64])
+Conf libc6 (2.41-12+deb13u6 Debian-Security:13/stable-security [amd64])
+Inst base-files [13.8+deb13u7] (13.8+deb13u8 Debian:13.8/stable [amd64])
+Conf base-files (13.8+deb13u8 Debian:13.8/stable [amd64])
+Inst libc-bin [2.41-12+deb13u4] (2.41-12+deb13u6 Debian-Security:13/stable-security [amd64])
+Conf libc-bin (2.41-12+deb13u6 Debian-Security:13/stable-security [amd64])
+Inst tzdata [2026c-0+deb13u1] (2026f-0+deb13u1 Debian:13.8/stable, Debian:13-updates/stable-updates [all])
+Inst upd-plain [1.0] (2.0 Itest:trixie [all])
+Inst upd-sec [1.0] (1.1 Debian-Security:trixie-security [all])
+Conf tzdata (2026f-0+deb13u1 Debian:13.8/stable, Debian:13-updates/stable-updates [all])
+Conf upd-plain (2.0 Itest:trixie [all])
+Conf upd-sec (1.1 Debian-Security:trixie-security [all])

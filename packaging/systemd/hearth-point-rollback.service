@@ -1,0 +1,22 @@
+[Unit]
+Description=Hearth: go back to a restore point
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# It may be needed many times in a row, which is no fault of its own.
+StartLimitIntervalSec=0
+# Started only by hearth-broker, after the administrator's password (SECURITY
+# S31). It goes on when hearthd or the desktop stops.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hearth-broker point-rollback
+StateDirectory=hearth hearth/points
+StateDirectoryMode=0700
+StandardError=journal
+UMask=0077
+StandardInput=null
+TimeoutStartSec=70min
+# apt runs the packages' maintainer scripts as root, and those may touch any
+# part of the system, so the usual sandbox would break them. What bounds this
+# unit: it installs only package files from Hearth's own 0700 folder whose
+# SHA-256 is still the recorded one, only when apt says it would do exactly
+# what was shown, and it reads no source.

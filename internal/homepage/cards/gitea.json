@@ -1,0 +1,20 @@
+{
+  "id": "gitea",
+  "name": "Gitea",
+  "strip": ["/user/login"],
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"Authorization": "token {key}"},
+  "requests": [
+    {"path": "/api/v1/repos/search?limit=1"},
+    {"path": "/api/v1/notifications/new"}
+  ],
+  "fields": [
+    {"label": "repositories", "path": "", "header": "X-Total-Count"},
+    {"label": "notifications", "from": 1, "path": "new"}
+  ],
+  "help": "Settings > Applications, read access to notification and repository",
+  "read_only": true,
+  "tested": "gitea/gitea:28.5.0"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "syncthing",
+  "name": "Syncthing",
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"X-API-Key": "{key}"},
+  "requests": [
+    {"path": "/rest/db/completion"},
+    {"path": "/rest/system/connections"}
+  ],
+  "fields": [
+    {"label": "synced", "path": "completion", "format": "percent"},
+    {"label": "toSync", "path": "needBytes", "format": "bytes"},
+    {"label": "connected", "from": 1, "path": "connections[?connected]", "op": "count"}
+  ],
+  "help": "Actions > Settings > GUI > API Key",
+  "read_only": false,
+  "tested": "syncthing/syncthing:2.2.0"
+}

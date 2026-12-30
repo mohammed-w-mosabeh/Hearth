@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:GetStatus",
+  "title": "GetStatus",
+  "description": "Current network, metered state, netd's state and whether the hissa table is present.",
+  "x-hearth-helpers": [
+    "netd"
+  ],
+  "$defs": {
+    "args": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "in": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "network": {
+          "type": "object",
+          "properties": {
+            "active": {
+              "type": "boolean"
+            },
+            "bssid": {
+              "type": "string",
+              "pattern": "^([0-9a-f]{2}(:[0-9a-f]{2}){5})?$"
+            },
+            "connected": {
+              "type": "boolean"
+            },
+            "gateway_mac": {
+              "type": "string",
+              "pattern": "^([0-9a-f]{2}(:[0-9a-f]{2}){5})?$"
+            },
+            "interface": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._@-]{0,15}$"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "",
+                "wifi",
+                "ethernet",
+                "usb-tether",
+                "mobile",
+                "other"
+              ]
+            },
+            "metered": {
+              "type": "boolean"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "nm_metered": {
+              "type": "string",
+              "enum": [
+                "",
+                "unknown",
+                "yes",
+                "no",
+                "guess-yes",
+                "guess-no"
+              ]
+            },
+            "nm_uuid": {
+              "type": "string",
+              "pattern": "^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?$"
+            },
+            "policy": {
+              "type": "string",
+              "enum": [
+                "",
+                "auto",
+                "always",
+                "never",
+                "watch"
+              ]
+            },
+            "since": {
+              "type": "string",
+              "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+(Z|[+-][0-9:]+))?$"
+            },
+            "ssid": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "connected",
+            "nm_uuid",
+            "name",
+            "ssid",
+            "bssid",
+            "gateway_mac",
+            "kind",
+            "interface",
+            "nm_metered",
+            "policy",
+            "metered",
+            "active",
+            "since"
+          ],
+          "additionalProperties": false
+        },
+        "network_manager": {
+          "type": "boolean"
+        },
+        "out": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paused": {
+          "type": "boolean"
+        },
+        "profile": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "session_started_at": {
+          "type": "string",
+          "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+(Z|[+-][0-9:]+))?$"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "unmetered",
+            "metering",
+            "degraded",
+            "paused"
+          ]
+        },
+        "table_present": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "network",
+        "state",
+        "profile",
+        "paused",
+        "reason",
+        "network_manager",
+        "table_present",
+        "session_started_at",
+        "in",
+        "out"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

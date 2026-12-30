@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:Subscribe",
+  "title": "Subscribe",
+  "description": "Acknowledge, then stream the helper's events on this connection until it closes.",
+  "x-hearth-helpers": [
+    "netd"
+  ],
+  "$defs": {
+    "args": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "events"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

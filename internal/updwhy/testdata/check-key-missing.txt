@@ -1,0 +1,7 @@
+Get:1 http://127.0.0.1:8199/security trixie-security InRelease [1415 B]
+Hit:2 http://127.0.0.1:8199/main trixie InRelease
+Err:1 http://127.0.0.1:8199/security trixie-security InRelease
+  Sub-process /usr/bin/sqv returned an error code (1), error message is: Missing key 5FA4708839CE0394D7AD2EAD7EAE7D54C8813566, which is needed to verify signature.
+Reading package lists...
+W: OpenPGP signature verification failed: http://127.0.0.1:8199/security trixie-security InRelease: Sub-process /usr/bin/sqv returned an error code (1), error message is: Missing key 5FA4708839CE0394D7AD2EAD7EAE7D54C8813566, which is needed to verify signature.
+E: The repository 'http://127.0.0.1:8199/security trixie-security InRelease' is not signed.

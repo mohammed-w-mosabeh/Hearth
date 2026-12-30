@@ -1,0 +1,179 @@
+{
+ "Version": "1.106.8-t0123456789",
+ "TUN": true,
+ "BackendState": "Running",
+ "AuthURL": "",
+ "TailscaleIPs": [
+  "100.64.0.1",
+  "fd7a:115c:a1e0::1"
+ ],
+ "Self": {
+  "ID": "n1",
+  "NodeID": 0,
+  "PublicKey": "nodekey:0000000000000000000000000000000000000000000000000000000000000000",
+  "HostName": "box",
+  "DNSName": "box.tail0000.ts.net.",
+  "OS": "linux",
+  "UserID": 1,
+  "TailscaleIPs": [
+   "100.64.0.1",
+   "fd7a:115c:a1e0::1"
+  ],
+  "Addrs": null,
+  "CurAddr": "",
+  "Relay": "",
+  "PeerRelay": "",
+  "RxBytes": 0,
+  "TxBytes": 0,
+  "Created": "0001-01-01T00:00:00Z",
+  "LastWrite": "0001-01-01T00:00:00Z",
+  "LastSeen": "0001-01-01T00:00:00Z",
+  "LastHandshake": "0001-01-01T00:00:00Z",
+  "Online": true,
+  "ExitNode": false,
+  "ExitNodeOption": false,
+  "Active": false,
+  "PeerAPIURL": null,
+  "TaildropTarget": 0,
+  "NoFileSharingReason": "",
+  "InNetworkMap": false,
+  "InMagicSock": false,
+  "InEngine": false,
+  "KeyExpiry": "2026-12-27T14:00:00Z"
+ },
+ "Health": [
+  "Some peers are advertising routes but --accept-routes is false"
+ ],
+ "MagicDNSSuffix": "tail0000.ts.net",
+ "CurrentTailnet": {
+  "Name": "sam@example.com",
+  "StableID": "",
+  "MagicDNSSuffix": "tail0000.ts.net",
+  "MagicDNSEnabled": true
+ },
+ "CertDomains": null,
+ "ExtraRecords": null,
+ "Peer": {
+  "nodekey:a83f6bcb9aaf971cfe1fa26a5d413895c4738f4d259067c80e7349502373b445": {
+   "ID": "n3",
+   "NodeID": 0,
+   "PublicKey": "nodekey:0000000000000000000000000000000000000000000000000000000000000000",
+   "HostName": "nas",
+   "DNSName": "nas.tail0000.ts.net.",
+   "OS": "linux",
+   "UserID": 9,
+   "TailscaleIPs": [
+    "100.64.0.3",
+    "fd7a:115c:a1e0::3"
+   ],
+   "Tags": [
+    "tag:server"
+   ],
+   "PrimaryRoutes": [
+    "192.168.7.0/24"
+   ],
+   "Addrs": null,
+   "CurAddr": "192.168.1.9:41641",
+   "Relay": "fra",
+   "PeerRelay": "",
+   "RxBytes": 0,
+   "TxBytes": 0,
+   "Created": "0001-01-01T00:00:00Z",
+   "LastWrite": "0001-01-01T00:00:00Z",
+   "LastSeen": "0001-01-01T00:00:00Z",
+   "LastHandshake": "0001-01-01T00:00:00Z",
+   "Online": true,
+   "ExitNode": true,
+   "ExitNodeOption": true,
+   "Active": true,
+   "PeerAPIURL": null,
+   "TaildropTarget": 0,
+   "NoFileSharingReason": "",
+   "InNetworkMap": false,
+   "InMagicSock": false,
+   "InEngine": false
+  },
+  "nodekey:cfa61d51db64e3df24fa3217b2b98883bf0eda11c0ba504081b54da1bde92149": {
+   "ID": "n4",
+   "NodeID": 0,
+   "PublicKey": "nodekey:0000000000000000000000000000000000000000000000000000000000000000",
+   "HostName": "lisas-laptop",
+   "DNSName": "lisas-laptop.tail0000.ts.net.",
+   "OS": "macOS",
+   "UserID": 2,
+   "TailscaleIPs": [
+    "100.64.0.4",
+    "fd7a:115c:a1e0::4"
+   ],
+   "Addrs": null,
+   "CurAddr": "",
+   "Relay": "nyc",
+   "PeerRelay": "",
+   "RxBytes": 0,
+   "TxBytes": 0,
+   "Created": "0001-01-01T00:00:00Z",
+   "LastWrite": "0001-01-01T00:00:00Z",
+   "LastSeen": "0001-01-01T00:00:00Z",
+   "LastHandshake": "0001-01-01T00:00:00Z",
+   "Online": true,
+   "ExitNode": false,
+   "ExitNodeOption": false,
+   "Active": true,
+   "PeerAPIURL": null,
+   "TaildropTarget": 0,
+   "NoFileSharingReason": "",
+   "InNetworkMap": false,
+   "InMagicSock": false,
+   "InEngine": false
+  },
+  "nodekey:fcb7a96e24ea324df6fdb0627764a6c3dacb1b52cf5ce7e9e0ea35255a383d56": {
+   "ID": "n2",
+   "NodeID": 0,
+   "PublicKey": "nodekey:0000000000000000000000000000000000000000000000000000000000000000",
+   "HostName": "phone",
+   "DNSName": "phone.tail0000.ts.net.",
+   "OS": "android",
+   "UserID": 1,
+   "TailscaleIPs": [
+    "100.64.0.2",
+    "fd7a:115c:a1e0::2"
+   ],
+   "Addrs": null,
+   "CurAddr": "",
+   "Relay": "fra",
+   "PeerRelay": "",
+   "RxBytes": 0,
+   "TxBytes": 0,
+   "Created": "0001-01-01T00:00:00Z",
+   "LastWrite": "0001-01-01T00:00:00Z",
+   "LastSeen": "2026-12-23T09:00:00Z",
+   "LastHandshake": "0001-01-01T00:00:00Z",
+   "Online": false,
+   "ExitNode": false,
+   "ExitNodeOption": false,
+   "Active": false,
+   "PeerAPIURL": null,
+   "TaildropTarget": 0,
+   "NoFileSharingReason": "",
+   "InNetworkMap": false,
+   "InMagicSock": false,
+   "InEngine": false
+  }
+ },
+ "User": {
+  "1": {
+   "ID": 1,
+   "LoginName": "sam@example.com",
+   "DisplayName": "Sam"
+  },
+  "2": {
+   "ID": 2,
+   "LoginName": "lisa@example.com",
+   "DisplayName": "Lisa \u003cimg src=x\u003e"
+  }
+ },
+ "ClientVersion": {
+  "LatestVersion": "9.9.9",
+  "UrgentSecurityUpdate": true
+ }
+}

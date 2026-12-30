@@ -1,0 +1,117 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  height: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Right to left. Time runs left to right on a chart, and code, logs and a
+   terminal read as they were written. Elsewhere a value takes its direction
+   from its own text, so "/usr/bin/x" keeps its first slash; a message that
+   opens with a Latin word starts with a right-to-left mark in ar.json. */
+[dir='rtl'] pre,
+[dir='rtl'] code,
+[dir='rtl'] .uplot,
+[dir='rtl'] .spark,
+[dir='rtl'] .term {
+  direction: ltr;
+  text-align: start;
+}
+[dir='rtl'] td:not(.num),
+[dir='rtl'] dd,
+[dir='rtl'] input,
+[dir='rtl'] textarea,
+[dir='rtl'] span:not(.num),
+[dir='rtl'] strong,
+[dir='rtl'] a,
+[dir='rtl'] .mono {
+  unicode-bidi: plaintext;
+  text-align: right; /* rtl-physical: with plaintext, start follows the text */
+}
+
+/* Printing (Reports: "Print or save as PDF"): the page content only. */
+@media print {
+  html,
+  body {
+    height: auto;
+    background: #fff;
+  }
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  .shell > main {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+}
+
+/* Lists (ROADMAP 8.8): a table scrolls in its own box, so its header
+   stays in view, and the row with keyboard focus shows it. */
+.table-scroll {
+  position: relative; /* keeps its hidden text inside, as main does */
+  max-height: 72dvh;
+  overflow: auto;
+}
+
+.table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+
+.table-scroll tbody tr:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}

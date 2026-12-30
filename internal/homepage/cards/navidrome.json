@@ -1,0 +1,23 @@
+{
+  "id": "navidrome",
+  "name": "Navidrome",
+  "strip": ["/app"],
+  "inputs": [
+    {"id": "user"},
+    {"id": "password", "secret": true}
+  ],
+  "headers": {"X-ND-Authorization": "Bearer {token}"},
+  "login": {"path": "/auth/login", "json": {"username": "{user}", "password": "{password}"}, "take": {"token": "token"}},
+  "requests": [
+    {"path": "/api/album?_end=1&_start=0"},
+    {"path": "/api/artist?_end=1&_start=0"},
+    {"path": "/api/song?_end=1&_start=0"}
+  ],
+  "fields": [
+    {"label": "albums", "path": "", "header": "X-Total-Count"},
+    {"label": "artists", "from": 1, "path": "", "header": "X-Total-Count"},
+    {"label": "songs", "from": 2, "path": "", "header": "X-Total-Count"}
+  ],
+  "read_only": false,
+  "tested": "deluan/navidrome:0.66.0"
+}

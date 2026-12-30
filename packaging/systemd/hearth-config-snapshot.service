@@ -1,0 +1,51 @@
+[Unit]
+Description=Hearth: record what changed in /etc
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# It may be needed many times in a row, which is no fault of its own.
+StartLimitIntervalSec=0
+# Started every hour by its timer, by apt's hook before and after packages
+# change, and by Hearth before and after it writes to /etc (SECURITY S29).
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hearth-broker config-snapshot
+StateDirectory=hearth
+StateDirectoryMode=0700
+StandardError=journal
+UMask=0077
+Environment=LC_ALL=C GOMEMLIMIT=150MiB
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=2min
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+# CAP_DAC_READ_SEARCH: files in /etc that belong to other accounts. Those that
+# hold secrets are recorded without what is in them.
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+MemoryMax=300M
+TasksMax=64

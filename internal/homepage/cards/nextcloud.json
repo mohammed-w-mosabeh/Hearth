@@ -1,0 +1,22 @@
+{
+  "id": "nextcloud",
+  "name": "Nextcloud",
+  "strip": ["/index.php", "/login"],
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"NC-Token": "{key}", "OCS-APIRequest": "true"},
+  "requests": [
+    {"path": "/ocs/v2.php/apps/serverinfo/api/v1/info?format=json"}
+  ],
+  "fields": [
+    {"label": "files", "path": "ocs.data.nextcloud.storage.num_files"},
+    {"label": "activeUsers", "path": "ocs.data.activeUsers.last5minutes"},
+    {"label": "free", "path": "ocs.data.nextcloud.system.freespace", "format": "bytes"},
+    {"label": "shares", "path": "ocs.data.nextcloud.shares.num_shares"}
+  ],
+  "help": "occ config:app:set serverinfo token --value TOKEN",
+  "read_only": true,
+  "every": 300,
+  "tested": ""
+}

@@ -1,0 +1,27 @@
+/* Prototypes of docs/specs/plus.md. R2 to R14 move what they keep into components. */
+.d-btn[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+.p-find { width: 100%; max-width: 560px; min-height: 40px; }
+.p-group { display: grid; gap: var(--space-2); }
+.p-group h2 { font-size: 13px; }
+.p-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-3); }
+.p-tile { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-2) var(--space-3); align-items: center; padding: var(--space-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m); color: var(--text); text-decoration: none; }
+.p-tile:hover { border-color: var(--accent); }
+.p-tile.down { border-color: var(--crit); }
+.p-ico { display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: var(--radius-s); background: var(--surface-2); font-weight: 600; }
+.p-main { display: grid; min-width: 0; }
+.p-state { font-size: 12px; }
+.p-nums { grid-column: 1 / -1; display: flex; gap: var(--space-4); font-size: 12px; color: var(--text-muted); }
+.p-nums b { font-size: 15px; color: var(--text); }
+.p-tile kbd { color: var(--text-muted); border: 1px solid var(--border); border-radius: var(--radius-s); padding: 0 var(--space-1); }
+.p-dialog { max-width: 640px; margin-inline: auto; }
+.p-dialog .d-card { display: grid; gap: var(--space-3); }
+.p-dialog h1 { font-size: 18px; }
+.p-field { display: grid; gap: var(--space-1); }
+.p-headline .d-sub { margin: 0; }
+.p-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.p-steps progress { inline-size: 100%; accent-color: var(--accent); }
+.d-pre mark { background: var(--accent-soft); color: var(--text); }
+.d-split > .d-drawer { align-content: start; }
+/* The half circle, drawn the size of the other shapes (see StatusMark). */
+@font-face { font-family: 'Shapes'; src: local('DejaVu Sans'); unicode-range: U+25D0; }
+.d-shell { font-family: 'Shapes', var(--font-ui); }

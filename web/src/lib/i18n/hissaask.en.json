@@ -1,0 +1,12 @@
+{
+  "hissaask.title": "Is this a phone's hotspot?",
+  "hissaask.iphone": "{name} uses the addresses that iPhones give out.",
+  "hissaask.usb": "{name} reaches the internet through a phone on a cable or over Bluetooth.",
+  "hissaask.phone": "The router of {name} has an address that phones use.",
+  "hissaask.body": "If it is, Hearth always treats it as metered: it counts what each app uses there and applies the profile you choose. You are asked only once; both can be changed below.",
+  "hissaask.profile": "Profile",
+  "hissaask.none": "No profile: only count",
+  "hissaask.yes": "Yes, it is a hotspot",
+  "hissaask.no": "No",
+  "hissaask.failed": "The answer could not be saved."
+}

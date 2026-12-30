@@ -1,0 +1,27 @@
+{
+  "id": "firmware-nvidia-graphics",
+  "version": 1,
+  "title": "Install the firmware of NVIDIA graphics",
+  "match": {
+    "distro": "debian>=13"
+  },
+  "symptom": {
+    "probe": "drivers",
+    "finding": "firmware_missing",
+    "package": "firmware-nvidia-graphics"
+  },
+  "risk": "system",
+  "takes": "reboot",
+  "steps": [
+    {
+      "package_install": {
+        "name": "firmware-nvidia-graphics"
+      }
+    }
+  ],
+  "verify_probe": "drivers",
+  "sources": [
+    "https://packages.debian.org/stable/firmware-nvidia-graphics",
+    "https://wiki.debian.org/Firmware"
+  ]
+}

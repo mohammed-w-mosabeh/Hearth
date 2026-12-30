@@ -1,0 +1,21 @@
+{
+  "id": "truenas",
+  "name": "TrueNAS",
+  "strip": ["/ui/dashboard", "/ui"],
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"Authorization": "Bearer {key}"},
+  "requests": [
+    {"path": "/api/v2.0/alert/list"},
+    {"path": "/api/v2.0/pool"}
+  ],
+  "fields": [
+    {"label": "alerts", "path": "[?dismissed!=true]", "warn": 1, "op": "count"},
+    {"label": "pools", "from": 1, "path": "", "op": "count"},
+    {"label": "healthy", "from": 1, "path": "[?healthy=true]", "op": "count"}
+  ],
+  "help": "User menu > API Keys",
+  "read_only": false,
+  "tested": ""
+}

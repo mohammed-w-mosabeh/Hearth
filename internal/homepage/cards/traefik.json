@@ -1,0 +1,21 @@
+{
+  "id": "traefik",
+  "name": "Traefik",
+  "strip": ["/dashboard"],
+  "inputs": [
+    {"id": "user", "optional": true},
+    {"id": "password", "secret": true, "optional": true}
+  ],
+  "headers": {"Authorization": "Basic {user}:{password}"},
+  "requests": [
+    {"path": "/api/overview"}
+  ],
+  "fields": [
+    {"label": "routers", "path": "http.routers.total"},
+    {"label": "services", "path": "http.services.total"},
+    {"label": "warnings", "path": "http.routers.warnings", "warn": 1},
+    {"label": "errors", "path": "http.routers.errors", "bad": 1}
+  ],
+  "read_only": false,
+  "tested": "traefik:v3.8.3"
+}

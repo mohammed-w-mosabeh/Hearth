@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:GetMachine",
+  "title": "GetMachine",
+  "description": "The machine fingerprint: model, firmware, CPU, GPUs, kernel and release, with a salted hash and no serial number.",
+  "x-hearth-helpers": [
+    "fixd"
+  ],
+  "$defs": {
+    "args": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "bios_date": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "bios_version": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "board_name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "cpu": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "gpus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "driver": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{4}:[0-9a-f]{4}$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "driver"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "kernel": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "laptop": {
+          "type": "boolean"
+        },
+        "machine_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "os": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "os_id": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "os_version": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "product_name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "product_version": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "sys_vendor": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "threads": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "machine_hash",
+        "sys_vendor",
+        "product_name",
+        "product_version",
+        "board_name",
+        "bios_version",
+        "bios_date",
+        "laptop",
+        "cpu",
+        "threads",
+        "gpus",
+        "kernel",
+        "os",
+        "os_id",
+        "os_version"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,50 @@
+[[cache]]
+id = "jvm.gradle-caches"
+name = "Gradle caches"
+ecosystem = "jvm"
+category = "cache"
+paths = ["${GRADLE_USER_HOME:-$HOME/.gradle}/caches"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["java"]
+restore_hint = "Gradle downloads dependencies again at the next build."
+note = "Locked while a Java process runs, since that may be the Gradle daemon. gradle --stop ends it."
+source = "https://docs.gradle.org/current/userguide/directory_layout.html"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Gradle documentation, current"
+
+[[cache]]
+id = "jvm.gradle-dists"
+name = "Gradle versions"
+ecosystem = "jvm"
+category = "cache"
+paths = ["${GRADLE_USER_HOME:-$HOME/.gradle}/wrapper/dists/*"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["java"]
+restore_hint = "The Gradle wrapper downloads its version again."
+source = "https://docs.gradle.org/current/userguide/directory_layout.html"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Gradle documentation, current"
+
+[[cache]]
+id = "jvm.maven-repository"
+name = "Maven repository"
+ecosystem = "jvm"
+category = "cache"
+paths = ["$HOME/.m2/repository"]
+label = "restorable"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["java"]
+never_preselect = true
+restore_hint = "Maven downloads dependencies again, but not what you installed yourself."
+note = "Also holds what mvn install put there, which exists nowhere else."
+source = "https://maven.apache.org/plugins/maven-dependency-plugin/examples/purging-local-repository.html"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Maven documentation"

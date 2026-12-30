@@ -1,0 +1,15 @@
+{
+  "id": "prometheus",
+  "name": "Prometheus",
+  "strip": ["/graph", "/query"],
+  "requests": [
+    {"path": "/api/v1/targets?state=active"}
+  ],
+  "fields": [
+    {"label": "up", "path": "data.activeTargets[?health=up]", "op": "count"},
+    {"label": "down", "path": "data.activeTargets[?health=down]", "bad": 1, "op": "count"},
+    {"label": "total", "path": "data.activeTargets", "op": "count"}
+  ],
+  "read_only": false,
+  "tested": "prom/prometheus:v3.17.0"
+}

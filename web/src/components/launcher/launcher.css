@@ -1,0 +1,26 @@
+/* Shared by the Launcher's parts, which load together. */
+.l-btn { font: inherit; font-size: 13px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-s); padding: var(--space-1) var(--space-3); cursor: pointer; text-decoration: none; display: inline-block; }
+.l-btn:hover { background: var(--surface-2); }
+.l-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.l-btn:disabled { opacity: 0.5; cursor: default; }
+.l-btn.danger { color: var(--crit); }
+.l-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.l-field { display: grid; align-content: start; gap: var(--space-1); font-size: 13px; min-width: 0; }
+.l-input { font: inherit; font-size: 13px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-s); padding: var(--space-1) var(--space-2); min-height: 32px; width: 100%; min-width: 0; }
+.l-input[aria-invalid='true'] { border-color: var(--crit); }
+.l-check { display: flex; align-items: center; gap: var(--space-2); font-size: 13px; }
+.l-hint { color: var(--text-muted); font-size: 12px; margin: 0; }
+.l-err { color: var(--crit); font-size: 13px; margin: 0; }
+.l-dialog { width: min(600px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; padding: var(--space-5); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m); box-shadow: var(--shadow); }
+.l-dialog::backdrop, .l-drawer::backdrop { background: rgb(0 0 0 / 35%); }
+.l-dialog h2 { font-size: 17px; }
+.l-dialog form { display: grid; gap: var(--space-3); }
+.l-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-3); }
+.l-end { justify-content: flex-end; }
+/* A web address reads left to right in any language. */
+.l-ltr, [dir='rtl'] .l-ltr { direction: ltr; unicode-bidi: isolate; text-align: start; }
+[dir='rtl'] input.l-ltr, [dir='rtl'] textarea.l-ltr { text-align: right; /* rtl-physical: typed left to right, set at the page's start */ }
+.l-ok { color: var(--ok); }
+.l-warn { color: var(--warn); }
+.l-crit { color: var(--crit); }
+.l-muted { color: var(--text-muted); }

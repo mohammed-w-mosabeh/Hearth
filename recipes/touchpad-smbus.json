@@ -1,0 +1,26 @@
+{
+  "id": "touchpad-smbus",
+  "version": 1,
+  "title": "Let the touchpad use its faster connection",
+  "match": {
+    "distro": "debian>=12"
+  },
+  "symptom": {
+    "probe": "touchpad",
+    "finding": "touchpad_other_bus"
+  },
+  "risk": "system",
+  "takes": "reboot",
+  "steps": [
+    {
+      "modprobe_option": {
+        "module": "psmouse",
+        "options": "synaptics_intertouch=1"
+      }
+    }
+  ],
+  "verify_probe": "touchpad",
+  "sources": [
+    "The kernel's own advice in its log: \"you might want to try setting psmouse.synaptics_intertouch to 1\" (drivers/input/mouse/synaptics.c)"
+  ]
+}

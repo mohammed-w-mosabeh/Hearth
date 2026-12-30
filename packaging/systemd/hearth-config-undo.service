@@ -1,0 +1,49 @@
+[Unit]
+Description=Hearth: put settings back as they were
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# It may be needed many times in a row, which is no fault of its own.
+StartLimitIntervalSec=0
+# Started only by hearth-broker's config.undo and config.merge, after the
+# administrator's password and a passed check (SECURITY S29).
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hearth-broker config-undo
+StateDirectory=hearth
+StateDirectoryMode=0700
+StandardError=journal
+UMask=0077
+TimeoutStartSec=2min
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+# It writes one kind of thing: files below /etc, with their owner, mode and
+# ACL as they were.
+CapabilityBoundingSet=CAP_CHOWN CAP_FOWNER CAP_FSETID CAP_DAC_OVERRIDE
+AmbientCapabilities=
+ReadWritePaths=/etc
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+KeyringMode=private
+RestrictSUIDSGID=no
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@resources
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+MemoryMax=200M
+TasksMax=32

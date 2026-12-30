@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # Actions pinned by commit SHA (SECURITY S24).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y desktop-file-utils restic
+      - run: make tools
+      - run: make check
+
+  # Fusha on a real Docker (docs/specs/fusha.md F9), in a container of its own.
+  docker-space:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - run: go vet -tags realdocker ./internal/fusha
+      - run: make itest-docker
+
+  # Hissa and Tabib helpers (docs/specs/hissa-tabib.md Phase 1): the checks
+  # that need root run here, on the throwaway runner, never on a dev host.
+  helpers-root:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - run: make helpers
+      - run: go vet ./internal/helper/... ./cmd/hearth-netd ./cmd/hearth-fixd ./cmd/hearth-helperctl ./cmd/hearth-tabib
+      - run: go vet -tags netns ./internal/helper/netd
+      - run: go test ./internal/helper/...
+      # Socket modes, a second uid, SO_PEERCRED, audit lines, fixd idle exit
+      # under systemd-socket-activate.
+      - run: sudo ./test/helpers/root.sh bin
+      # Hissa's nftables engine and daemon on the real kernel, inside two
+      # throwaway network namespaces: per-app counts, the 5% check against
+      # the interface, 200 scopes, fail-open stop.
+      - run: CGO_ENABLED=0 go test -c -tags netns -o bin/netd-netns.test ./internal/helper/netd
+      - run: sudo ./test/helpers/netns.sh bin/netd-netns.test
+      # Beside a real ufw and a private Docker daemon, in namespaces too.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ufw
+      - run: sudo ./test/helpers/coexist.sh bin/netd-netns.test
+      - run: ./scripts/helper-bench.sh bin/hearth-netd bin/hearth-helperctl

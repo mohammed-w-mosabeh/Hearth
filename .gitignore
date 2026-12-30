@@ -1,0 +1,42 @@
+# Build output
+/bin/
+/dist/
+*.deb
+*.test
+*.out
+coverage.*
+
+# make dev state
+/.dev/
+
+# Pinned dev tools (make tools)
+/.tools/
+
+# Web
+node_modules/
+/web/dist/
+/web/.svelte-kit/
+/web/coverage/
+
+# Local data / secrets never belong in the repo
+*.db
+*.db-wal
+*.db-shm
+
+# A test fixture, not a database
+!/internal/helper/fixd/testdata/sysroots/**/regulatory.db
+token
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Claude Code local settings (shared settings.json is tracked)
+/.claude/settings.local.json
+
+# Private patterns and history replacements (scripts/check-private.sh,
+# scripts/release/clean-history.sh): local only, never published
+/.private-patterns
+/.private-replacements

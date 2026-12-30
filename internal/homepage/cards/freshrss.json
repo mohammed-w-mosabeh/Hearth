@@ -1,0 +1,22 @@
+{
+  "id": "freshrss",
+  "name": "FreshRSS",
+  "strip": ["/i"],
+  "inputs": [
+    {"id": "user"},
+    {"id": "password", "secret": true}
+  ],
+  "headers": {"Authorization": "GoogleLogin auth={auth}"},
+  "login": {"path": "/api/greader.php/accounts/ClientLogin", "form": {"Email": "{user}", "Passwd": "{password}"}, "take": {"auth": "line:Auth"}},
+  "requests": [
+    {"path": "/api/greader.php/reader/api/0/unread-count?output=json"},
+    {"path": "/api/greader.php/reader/api/0/subscription/list?output=json"}
+  ],
+  "fields": [
+    {"label": "unread", "path": "max"},
+    {"label": "feeds", "from": 1, "path": "subscriptions", "op": "count"}
+  ],
+  "help": "Settings > Authentication: allow API access; Settings > Profile: API password",
+  "read_only": false,
+  "tested": "freshrss/freshrss:1.31.0-alpine"
+}

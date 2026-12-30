@@ -1,0 +1,9 @@
+Hit:1 http://127.0.0.1:8199/main trixie InRelease
+Hit:2 http://127.0.0.1:8199/security trixie-security InRelease
+Ign:3 http://127.0.0.1:8199/back trixie-backports InRelease
+Get:4 http://127.0.0.1:8199/back trixie-backports Release [1116 B]
+Ign:5 http://127.0.0.1:8199/back trixie-backports Release.gpg
+Reading package lists...
+E: The repository 'http://127.0.0.1:8199/back trixie-backports Release' is no longer signed.
+Fetched 1393 B in 0s (46.2 kB/s)
+Reading package lists...

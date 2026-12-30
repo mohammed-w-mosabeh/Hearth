@@ -1,0 +1,24 @@
+[Unit]
+Description=Hearth: saved package files, on the disk with the restore points
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# The link is made in the setup of full restore points when another disk than
+# the system's holds them (docs/specs/plus.md C3, SECURITY S32).
+ConditionPathExists=/var/lib/hearth/points/place
+ConditionPathIsDirectory=/var/lib/hearth/points/debs
+# Not one of the system's own mounts: those come before local-fs.target, and
+# this one can only come after it, since the place is on any of them. With the
+# default dependencies that is a circle, which systemd breaks at each start by
+# leaving out one of the two.
+DefaultDependencies=no
+After=local-fs.target
+Conflicts=umount.target
+Before=hearth-broker.service umount.target
+
+[Mount]
+What=/var/lib/hearth/points/place
+Where=/var/lib/hearth/points/debs
+Type=none
+Options=bind,nosuid,nodev,noexec
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+[
+  {
+    "name": "BAT0",
+    "vendor": "EXAMPLE",
+    "model": "EX-57",
+    "health": 95.1,
+    "charge": 81,
+    "cycles": 112
+  }
+]

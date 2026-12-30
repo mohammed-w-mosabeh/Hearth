@@ -1,0 +1,21 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+Some packages could not be installed. This may mean that you have
+requested an impossible situation or if you are using the unstable
+distribution that some required packages have not yet been created
+or been moved out of Incoming.
+The following information may help to resolve the situation:
+
+The following packages have unmet dependencies:
+ upd-mid : Depends: upd-absent (>= 3) but it is not installable
+E: Unable to correct problems, you have held broken packages.
+E: The following information from --solver 3.0 may provide additional context:
+   Unable to satisfy dependencies. Reached two conflicting decisions:
+   1. upd-mid:amd64=2.0 is selected as an upgrade because:
+      1. upd-blocked:amd64=2.0 is selected as an upgrade
+      2. upd-blocked:amd64=2.0 Depends upd-mid (>= 2.0)
+   2. upd-mid:amd64=2.0 Depends upd-absent (>= 3)
+      but none of the choices are installable:
+      [no choices]

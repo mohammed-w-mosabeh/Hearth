@@ -1,0 +1,3 @@
+DRIVER=sof-audio-pci-intel-tgl
+PCI_CLASS=40100
+PCI_ID=8086:51C8

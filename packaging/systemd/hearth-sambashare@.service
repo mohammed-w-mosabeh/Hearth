@@ -1,0 +1,48 @@
+[Unit]
+Description=Hearth: let %i share folders
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# Started by hearth-broker's samba.enable_user after the password (SECURITY
+# S35). The instance is the name of the account that asked, checked by the
+# broker; the group is fixed.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/usermod -a -G sambashare %i
+StandardOutput=journal
+StandardError=journal
+Environment=LC_ALL=C
+UMask=0077
+TimeoutStartSec=30s
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+# usermod replaces /etc/group and /etc/gshadow by new files, whose group is
+# shadow: hence CHOWN, FOWNER and write access to /etc.
+CapabilityBoundingSet=CAP_CHOWN CAP_FOWNER
+ReadWritePaths=/etc
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+SystemCallFilter=@chown
+MemoryMax=64M
+TasksMax=16

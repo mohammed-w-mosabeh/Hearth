@@ -1,0 +1,33 @@
+[Unit]
+Description=Hearth: take back the choice for the next start
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# Started only by hearth-fixd and hearth-tabib, for a Tabib fix that changes
+# how the machine starts, or its undo (docs/specs/hissa-tabib.md 5.7,
+# SECURITY S26).
+ConditionPathExists=/boot/grub/grubenv
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/grub-editenv /boot/grub/grubenv unset next_entry
+TimeoutStartSec=1min
+NoNewPrivileges=yes
+PrivateNetwork=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+PrivateDevices=yes
+ReadWritePaths=/boot/grub

@@ -1,0 +1,27 @@
+{
+  "id": "firmware-atheros",
+  "version": 1,
+  "title": "Install the firmware of Qualcomm Atheros network and Bluetooth chips",
+  "match": {
+    "distro": "debian>=12"
+  },
+  "symptom": {
+    "probe": "drivers",
+    "finding": "firmware_missing",
+    "package": "firmware-atheros"
+  },
+  "risk": "system",
+  "takes": "reboot",
+  "steps": [
+    {
+      "package_install": {
+        "name": "firmware-atheros"
+      }
+    }
+  ],
+  "verify_probe": "drivers",
+  "sources": [
+    "https://packages.debian.org/stable/firmware-atheros",
+    "https://wiki.debian.org/Firmware"
+  ]
+}

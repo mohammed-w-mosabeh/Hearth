@@ -1,0 +1,12 @@
+Hit:1 http://127.0.0.1:8199/main trixie InRelease
+Hit:2 http://127.0.0.1:8199/security trixie-security InRelease
+Get:3 http://127.0.0.1:8199/back trixie-backports InRelease [1425 B]
+Err:3 http://127.0.0.1:8199/back trixie-backports InRelease
+  Sub-process /usr/bin/sqv returned an error code (1), error message is: Missing key 389137429EEC1AABB80C66F7F38D026CCB955CAB, which is needed to verify signature.
+Fetched 1425 B in 0s (41.2 kB/s)
+Reading package lists...
+W: An error occurred during the signature verification. The repository is not updated and the previous index files will be used. OpenPGP signature verification failed: http://127.0.0.1:8199/back trixie-backports InRelease: Sub-process /usr/bin/sqv returned an error code (1), error message is: Missing key 389137429EEC1AABB80C66F7F38D026CCB955CAB, which is needed to verify signature.
+W: Failed to fetch http://127.0.0.1:8199/back/dists/trixie-backports/InRelease  Sub-process /usr/bin/sqv returned an error code (1), error message is: Missing key 389137429EEC1AABB80C66F7F38D026CCB955CAB, which is needed to verify signature.
+W: Some index files failed to download. They have been ignored, or old ones used instead.
+Fetched 1393 B in 0s (47.8 kB/s)
+Reading package lists...

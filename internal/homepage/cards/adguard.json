@@ -1,0 +1,21 @@
+{
+  "id": "adguard",
+  "name": "AdGuard Home",
+  "strip": ["/login.html"],
+  "inputs": [
+    {"id": "user"},
+    {"id": "password", "secret": true}
+  ],
+  "headers": {"Authorization": "Basic {user}:{password}"},
+  "requests": [
+    {"path": "/control/stats"}
+  ],
+  "fields": [
+    {"label": "queries", "path": "num_dns_queries"},
+    {"label": "blocked", "path": "num_blocked_filtering"},
+    {"label": "blockedShare", "path": "num_blocked_filtering", "of": "num_dns_queries", "format": "percent"},
+    {"label": "answerTime", "path": "avg_processing_time", "format": "duration"}
+  ],
+  "read_only": false,
+  "tested": "adguard/adguardhome:v0.107.80"
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "System Firmware",
+    "vendor": "EXAMPLE",
+    "version": "0.9",
+    "update": "1.4"
+  },
+  {
+    "name": "UEFI dbx",
+    "version": "371"
+  }
+]

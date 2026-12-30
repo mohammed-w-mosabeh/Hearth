@@ -1,0 +1,22 @@
+{
+  "id": "pihole",
+  "name": "Pi-hole",
+  "strip": ["/admin/login", "/admin"],
+  "inputs": [
+    {"id": "password", "secret": true, "optional": true}
+  ],
+  "headers": {"X-FTL-SID": "{sid}"},
+  "login": {"path": "/api/auth", "json": {"password": "{password}"}, "take": {"sid": "session.sid"}, "needs": "password"},
+  "requests": [
+    {"path": "/api/stats/summary"}
+  ],
+  "fields": [
+    {"label": "queries", "path": "queries.total"},
+    {"label": "blocked", "path": "queries.blocked"},
+    {"label": "blockedShare", "path": "queries.percent_blocked", "format": "percent"},
+    {"label": "blocklist", "path": "gravity.domains_being_blocked"}
+  ],
+  "help": "Settings > Web interface / API > Configure app password",
+  "read_only": false,
+  "tested": "pihole/pihole:2026.12.0"
+}

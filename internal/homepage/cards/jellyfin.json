@@ -1,0 +1,22 @@
+{
+  "id": "jellyfin",
+  "name": "Jellyfin",
+  "strip": ["/web"],
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"Authorization": "MediaBrowser Token=\"{key}\""},
+  "requests": [
+    {"path": "/Items/Counts"},
+    {"path": "/Sessions"}
+  ],
+  "fields": [
+    {"label": "movies", "path": "MovieCount"},
+    {"label": "series", "path": "SeriesCount"},
+    {"label": "songs", "path": "SongCount"},
+    {"label": "playing", "from": 1, "path": "[?NowPlayingItem]", "op": "count"}
+  ],
+  "help": "Dashboard > API Keys",
+  "read_only": false,
+  "tested": "jellyfin/jellyfin:10.11.11"
+}

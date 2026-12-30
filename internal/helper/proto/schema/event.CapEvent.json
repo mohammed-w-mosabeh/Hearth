@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:event:CapEvent",
+  "title": "CapEvent",
+  "description": "A cap is near or reached.",
+  "x-hearth-helpers": [
+    "netd"
+  ],
+  "$defs": {
+    "data": {
+      "type": "object",
+      "properties": {
+        "cap_mb": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^(|unknown|(desktop|flatpak|snap|unit|docker|cmd):[A-Za-z0-9][A-Za-z0-9._@+-]{0,119})$"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "near",
+            "reached"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "nm_uuid": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "period": {
+          "type": "string",
+          "enum": [
+            "session",
+            "day",
+            "cycle"
+          ]
+        },
+        "since": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "used": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "nm_uuid",
+        "key",
+        "name",
+        "period",
+        "since",
+        "level",
+        "used",
+        "cap_mb"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,19 @@
+[Unit]
+Description=Hearth fix helper socket (Tabib)
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+
+[Socket]
+# SECURITY S26: only root and members of group hearth can connect;
+# hearth-fixd checks every caller again with SO_PEERCRED.
+ListenStream=/run/hearth/fixd.sock
+SocketUser=root
+SocketGroup=hearth
+SocketMode=0660
+# tmpfiles.d/hearth.conf makes /run/hearth 0750 root:hearth at boot and on
+# install. 0755 here only matters if this unit creates it first: a root:root
+# 0750 folder would lock the group out. The sockets' own modes still decide.
+DirectoryMode=0755
+Accept=no
+
+[Install]
+WantedBy=sockets.target

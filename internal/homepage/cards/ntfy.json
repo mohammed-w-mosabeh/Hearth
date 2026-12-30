@@ -1,0 +1,13 @@
+{
+  "id": "ntfy",
+  "name": "ntfy",
+  "requests": [
+    {"path": "/v1/stats"}
+  ],
+  "fields": [
+    {"label": "messages", "path": "messages"},
+    {"label": "perSecond", "path": "messages_rate"}
+  ],
+  "read_only": false,
+  "tested": "binwiederhier/ntfy:v2.39.0"
+}

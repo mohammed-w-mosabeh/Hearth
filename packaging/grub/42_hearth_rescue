@@ -1,0 +1,6 @@
+#!/bin/sh
+# Hearth's entry in the boot menu: hearth-rescue in place of the system. It is
+# there only while full restore points are on (docs/specs/plus.md C3).
+set -e
+[ -x /usr/bin/hearth-rescue ] && [ -s /var/lib/hearth/points/full.json ] || exit 0
+exec /usr/bin/hearth-rescue grub-entry

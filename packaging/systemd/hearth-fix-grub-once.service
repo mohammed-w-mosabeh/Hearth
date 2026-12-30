@@ -1,0 +1,35 @@
+[Unit]
+Description=Hearth: choose a GRUB entry for the next start only
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# Started only by hearth-fixd and hearth-tabib, for a Tabib fix that changes
+# how the machine starts, or its undo (docs/specs/hissa-tabib.md 5.7,
+# SECURITY S26).
+ConditionPathExists=/var/lib/hearth/tabib/boot.args
+
+[Service]
+Type=oneshot
+EnvironmentFile=/var/lib/hearth/tabib/boot.args
+ExecStart=/usr/sbin/grub-reboot ${ENTRY}
+TimeoutStartSec=1min
+# ENTRY is one word, checked by the helper. grub-reboot reads the disk that
+# holds /boot, so devices stay visible.
+NoNewPrivileges=yes
+PrivateNetwork=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+ReadWritePaths=/boot/grub

@@ -1,0 +1,20 @@
+{
+  "id": "postiz",
+  "name": "Postiz",
+  "strip": ["/auth/login", "/launches"],
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"Authorization": "{key}"},
+  "requests": [
+    {"path": "/api/public/v1/integrations"}
+  ],
+  "fields": [
+    {"label": "channels", "path": "", "op": "count"},
+    {"label": "off", "path": "[?disabled]", "warn": 1, "op": "count"}
+  ],
+  "help": "Settings > Developers > Public API",
+  "every": 600,
+  "read_only": false,
+  "tested": ""
+}

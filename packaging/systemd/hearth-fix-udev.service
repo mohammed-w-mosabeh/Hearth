@@ -1,0 +1,35 @@
+[Unit]
+Description=Hearth: load udev's rules for a hardware fix
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# Started only by hearth-fixd and hearth-tabib, for a Tabib fix or its undo
+# (docs/specs/hissa-tabib.md 5.7, SECURITY S26).
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/udevadm control --reload
+ExecStart=/usr/bin/udevadm trigger --action=change --settle
+TimeoutStartSec=3min
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+# Not PrivateNetwork: the kernel announces devices on a netlink socket of the
+# main network namespace, and --settle waits for that. Netlink and local
+# sockets are all it can open.
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+IPAddressDeny=any
+ProtectSystem=strict
+CapabilityBoundingSet=
+AmbientCapabilities=

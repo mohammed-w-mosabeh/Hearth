@@ -1,0 +1,19 @@
+{
+  "hissahist.title": "السجل",
+  "hissahist.network": "الشبكة",
+  "hissahist.older": "الدورة السابقة",
+  "hissahist.newer": "الدورة التالية",
+  "hissahist.range": "من {from} إلى {to}",
+  "hissahist.total": "استُهلك {total}: تنزيل {down}، رفع {up}",
+  "hissahist.plan": "استُهلك {total} من {cap}: تنزيل {down}، رفع {up}",
+  "hissahist.chart": "البيانات المستهلكة كل يوم، من {from} إلى {to}. أكثر يوم استهلاكًا كان {day} بمقدار {most}.",
+  "hissahist.day": "يوم {day}: {total} (تنزيل {down}، رفع {up})",
+  "hissahist.none": "لم يُحسب شيء في هذه الدورة.",
+  "hissahist.apps": "أكثر التطبيقات استهلاكًا",
+  "hissahist.table": "عرض الأيام في جدول",
+  "hissahist.col.day": "اليوم",
+  "hissahist.col.down": "تنزيل",
+  "hissahist.col.up": "رفع",
+  "hissahist.col.total": "المجموع",
+  "hissahist.failed": "تعذرت قراءة السجل."
+}

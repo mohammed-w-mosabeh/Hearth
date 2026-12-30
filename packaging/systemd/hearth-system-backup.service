@@ -1,0 +1,57 @@
+[Unit]
+Description=Hearth: back up the archives of the apps, the config history and the package lists
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# It may be asked for many times in a row, which is no fault of its own.
+StartLimitIntervalSec=0
+# Until the user sets it up there is nothing to do.
+ConditionPathExists=/var/lib/hearth/sysbackup/plan.json
+# Started by hearth-system-backup.timer and by hearth-broker
+# (docs/specs/plus.md C4, SECURITY S33).
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hearth-broker system-backup
+StateDirectory=hearth hearth/sysbackup
+StateDirectoryMode=0700
+StandardError=journal
+UMask=0077
+Environment=LC_ALL=C
+Nice=19
+CPUWeight=20
+IOSchedulingClass=idle
+TimeoutStartSec=24h
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+# DAC_OVERRIDE: the target may be a disk whose top folder is a user's.
+# CHOWN, FOWNER: what comes back gets the owner and the mode it had.
+# The network is for S3 and REST servers, netlink to find the way there.
+# Other disks can be written only where disks are usually mounted
+# (internal/sysbackup Mounts); udisks2 mounts them, not this unit. No home is
+# seen: files of users have a backup of their own.
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_CHOWN CAP_FOWNER
+AmbientCapabilities=
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=-/media -/run/media -/mnt -/srv -/data -/backup -/backups
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+SystemCallFilter=@chown
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+MemoryMax=1200M
+TasksMax=128

@@ -1,0 +1,128 @@
+[[cache]]
+id = "ai.huggingface"
+name = "Hugging Face models"
+ecosystem = "ai"
+category = "ai_model"
+paths = ["${HF_HOME:-$XDG_CACHE_HOME/huggingface}/hub"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "models" }
+never_preselect = true
+restore_hint = "The model is downloaded again on the next use."
+note = "hf cache prune is not used: it also deletes whole models that were downloaded by commit."
+source = "https://huggingface.co/docs/huggingface_hub/guides/manage-cache"
+verified_on = "2026-12-22"
+verified_by = "run"
+verified_with = "huggingface_hub 2.8.0"
+
+[[cache]]
+id = "ai.ollama"
+name = "Ollama models"
+ecosystem = "ai"
+category = "ai_model"
+paths = ["${OLLAMA_MODELS:-$HOME/.ollama/models}"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "models" }
+never_preselect = true
+restore_hint = "ollama pull downloads the model again."
+note = "Models kept by the system service in /usr/share/ollama are shown by Ollama itself."
+source = "https://docs.ollama.com/cli"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Ollama, main branch"
+
+[[cache]]
+id = "ai.lm-studio"
+name = "LM Studio models"
+ecosystem = "ai"
+category = "ai_model"
+paths = ["$HOME/.lmstudio/models/*/*"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["lm-studio", "lms"]
+never_preselect = true
+restore_hint = "Download the model again in LM Studio."
+source = "https://github.com/lmstudio-ai/docs/blob/main/0_app/5_advanced/import-model.md"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "LM Studio documentation"
+
+[[cache]]
+id = "ai.claude-code"
+name = "Claude Code caches"
+ecosystem = "ai"
+category = "cache"
+paths = [
+  "$HOME/.claude/cache",
+  "$HOME/.claude/debug",
+  "$HOME/.claude/shell-snapshots",
+  "$HOME/.claude/statsig",
+  "$HOME/.claude/logs",
+  "$HOME/.claude/image-cache",
+]
+label = "rebuild"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["claude"]
+restore_hint = "Claude Code makes them again as needed."
+note = "Sessions, history, settings and memory are not touched."
+source = "https://code.claude.com/docs/en/claude-directory"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Claude Code documentation"
+
+[[cache]]
+id = "ai.codex-logs"
+name = "Codex logs"
+ecosystem = "ai"
+category = "cache"
+paths = ["${CODEX_HOME:-$HOME/.codex}/log"]
+label = "restorable"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["codex"]
+never_preselect = true
+restore_hint = "Codex starts new logs. The old ones do not come back."
+source = "https://github.com/openai/codex/blob/main/codex-rs/core/src/config/mod.rs"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Codex, main branch"
+
+[[cache]]
+id = "ai.cursor-cache"
+name = "Cursor caches"
+ecosystem = "ai"
+category = "editor"
+paths = [
+  "$XDG_CONFIG_HOME/Cursor/Cache",
+  "$XDG_CONFIG_HOME/Cursor/CachedData",
+  "$XDG_CONFIG_HOME/Cursor/Code Cache",
+  "$XDG_CONFIG_HOME/Cursor/GPUCache",
+]
+label = "rebuild"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["cursor"]
+restore_hint = "Cursor makes them again at the next start."
+source = "https://github.com/microsoft/vscode/blob/main/src/vs/platform/environment/common/environmentService.ts"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "VS Code, main branch"
+
+[[cache]]
+id = "ai.cursor-vsix"
+name = "Cursor extension downloads"
+ecosystem = "ai"
+category = "editor"
+paths = ["$XDG_CONFIG_HOME/Cursor/CachedExtensionVSIXs"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["cursor"]
+restore_hint = "Downloaded again only if an extension is reinstalled."
+source = "https://github.com/microsoft/vscode/blob/main/src/vs/platform/environment/common/environmentService.ts"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "VS Code, main branch"

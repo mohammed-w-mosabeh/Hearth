@@ -1,0 +1,20 @@
+{
+  "id": "grafana",
+  "name": "Grafana",
+  "strip": ["/login"],
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"Authorization": "Bearer {key}"},
+  "requests": [
+    {"path": "/api/search?type=dash-db&limit=5000"},
+    {"path": "/api/datasources"}
+  ],
+  "fields": [
+    {"label": "dashboards", "path": "", "op": "count"},
+    {"label": "dataSources", "from": 1, "path": "", "op": "count"}
+  ],
+  "help": "Administration > Users and access > Service accounts, role Viewer",
+  "read_only": true,
+  "tested": "grafana/grafana:13.4.1"
+}

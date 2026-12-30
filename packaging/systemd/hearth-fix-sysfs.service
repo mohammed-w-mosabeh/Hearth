@@ -1,0 +1,35 @@
+[Unit]
+Description=Hearth: write kernel settings for a hardware fix
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# Started only by hearth-fixd and hearth-tabib, for a Tabib fix or its undo
+# (docs/specs/hissa-tabib.md 5.7, SECURITY S26).
+ConditionPathExists=/var/lib/hearth/tabib/sysfs.conf
+
+[Service]
+Type=oneshot
+# "w" lines for paths under /sys from a closed list, checked and written by
+# the helper just before the start.
+ExecStart=/usr/bin/systemd-tmpfiles --create /var/lib/hearth/tabib/sysfs.conf
+TimeoutStartSec=1min
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+IPAddressDeny=any
+ProtectSystem=strict
+CapabilityBoundingSet=
+AmbientCapabilities=

@@ -1,0 +1,26 @@
+{
+  "id": "backlight-native",
+  "version": 1,
+  "title": "Control the screen's brightness through the graphics driver",
+  "match": {
+    "distro": "debian>=12"
+  },
+  "symptom": {
+    "probe": "brightness",
+    "finding": "brightness_no_effect"
+  },
+  "risk": "boot",
+  "takes": "reboot",
+  "steps": [
+    {
+      "kernel_param": {
+        "param": "acpi_backlight=native"
+      }
+    }
+  ],
+  "verify_probe": "brightness",
+  "sources": [
+    "https://docs.kernel.org/admin-guide/kernel-parameters.html",
+    "https://wiki.debian.org/Backlight"
+  ]
+}

@@ -1,0 +1,19 @@
+[[cache]]
+id = "dart.pub-cache"
+name = "Dart and Flutter packages"
+ecosystem = "dart"
+category = "cache"
+paths = [
+  "${PUB_CACHE:-$HOME/.pub-cache}/hosted",
+  "${PUB_CACHE:-$HOME/.pub-cache}/git",
+]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["dart", "flutter"]
+restore_hint = "Run pub get again in each project."
+note = "dart pub cache clean is not used: it also deletes globally activated programs."
+source = "https://dart.dev/tools/pub/cmd/pub-cache"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "dart pub, main branch"

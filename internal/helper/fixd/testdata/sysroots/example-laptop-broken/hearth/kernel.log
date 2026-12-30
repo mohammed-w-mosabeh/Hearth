@@ -1,0 +1,6 @@
+i2c_hid_acpi i2c-SYNA0001:00: failed to reset device: -61
+i2c_hid_acpi i2c-SYNA0001:00: can't add hid device: -61
+psmouse serio1: synaptics: Your touchpad (PNP: LEN0001 PNP0f13) says it can support a different bus. If i2c-hid and hid-rmi are not used, you might want to try setting psmouse.synaptics_intertouch to 1 and report this to linux-input@vger.kernel.org.
+rtw89_8852be 0000:02:00.0: Direct firmware load for rtw89/rtw8852b_fw-1.bin failed with error -2
+i915 0000:00:02.0: firmware: failed to load i915/adlp_dmc.bin (-2)
+Bluetooth: hci0: RTL: download fw command failed (-110)

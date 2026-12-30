@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:RunProbe",
+  "title": "RunProbe",
+  "description": "Run one hardware probe by key and return its status and evidence. Automatic probes only read; the guided ones also put the machine to sleep for half a minute, take one camera picture, or watch for a key or touch.",
+  "x-hearth-helpers": [
+    "fixd"
+  ],
+  "$defs": {
+    "args": {
+      "type": "object",
+      "properties": {
+        "probe": {
+          "type": "string",
+          "enum": [
+            "brightness",
+            "camera",
+            "touchpad",
+            "fingerprint",
+            "wireless",
+            "battery",
+            "drivers",
+            "firmware",
+            "brightness_keys",
+            "touchpad_use",
+            "camera_frame",
+            "sleep"
+          ]
+        }
+      },
+      "required": [
+        "probe"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,63}$"
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "info",
+                      "warn",
+                      "fail"
+                    ]
+                  },
+                  "package": {
+                    "type": "string",
+                    "pattern": "^([a-z0-9][a-z0-9+.-]{1,99})?$"
+                  },
+                  "subject": {
+                    "type": "string",
+                    "maxLength": 300
+                  }
+                },
+                "required": [
+                  "code",
+                  "level",
+                  "subject",
+                  "package"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "facts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+                        },
+                        "value": {
+                          "type": "string",
+                          "maxLength": 300
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 300
+                  }
+                },
+                "required": [
+                  "name",
+                  "facts"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "log": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "findings",
+            "items",
+            "log"
+          ],
+          "additionalProperties": false
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 48000
+        },
+        "probe": {
+          "type": "string",
+          "enum": [
+            "brightness",
+            "camera",
+            "touchpad",
+            "fingerprint",
+            "wireless",
+            "battery",
+            "drivers",
+            "firmware",
+            "brightness_keys",
+            "touchpad_use",
+            "camera_frame",
+            "sleep"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "partial",
+            "skipped",
+            "needs_user"
+          ]
+        }
+      },
+      "required": [
+        "probe",
+        "status",
+        "evidence"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

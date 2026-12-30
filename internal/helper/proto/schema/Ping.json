@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:Ping",
+  "title": "Ping",
+  "description": "Health check: the helper's version and protocol version.",
+  "x-hearth-helpers": [
+    "netd",
+    "fixd"
+  ],
+  "$defs": {
+    "args": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "helper": {
+          "type": "string",
+          "enum": [
+            "netd",
+            "fixd"
+          ]
+        },
+        "protocol": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "helper",
+        "version",
+        "protocol"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "portainer",
+  "name": "Portainer",
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"X-API-Key": "{key}"},
+  "requests": [
+    {"path": "/api/endpoints"}
+  ],
+  "fields": [
+    {"label": "running", "path": "[*].Snapshots[0].RunningContainerCount", "op": "sum"},
+    {"label": "stopped", "path": "[*].Snapshots[0].StoppedContainerCount", "op": "sum"},
+    {"label": "unhealthy", "path": "[*].Snapshots[0].UnhealthyContainerCount", "op": "sum", "bad": 1},
+    {"label": "stacks", "path": "[*].Snapshots[0].StackCount", "op": "sum"}
+  ],
+  "help": "My account > Access tokens",
+  "read_only": false,
+  "tested": "portainer/portainer-ce:2.45.6-alpine"
+}

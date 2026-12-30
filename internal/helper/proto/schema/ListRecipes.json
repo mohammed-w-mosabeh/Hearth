@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:ListRecipes",
+  "title": "ListRecipes",
+  "description": "The fix recipes that match this machine, the administrator's own included.",
+  "x-hearth-helpers": [
+    "fixd"
+  ],
+  "$defs": {
+    "args": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "bad": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recipes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fix": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+              },
+              "local": {
+                "type": "boolean"
+              },
+              "risk": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "system",
+                  "boot"
+                ]
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "symptom": {
+                "type": "object",
+                "properties": {
+                  "finding": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "package": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "probe": {
+                    "type": "string",
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "probe",
+                  "finding",
+                  "package"
+                ],
+                "additionalProperties": false
+              },
+              "takes": {
+                "type": "string",
+                "enum": [
+                  "now",
+                  "login",
+                  "reboot"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "verify": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "title",
+              "risk",
+              "takes",
+              "symptom",
+              "verify",
+              "steps",
+              "sources",
+              "local",
+              "sha256",
+              "fix"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "recipes",
+        "bad"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

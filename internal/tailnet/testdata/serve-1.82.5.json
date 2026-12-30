@@ -1,0 +1,44 @@
+{
+ "TCP": {
+  "2222": {
+   "TCPForward": "127.0.0.1:22"
+  },
+  "443": {
+   "HTTPS": true
+  },
+  "8443": {
+   "HTTPS": true
+  }
+ },
+ "Web": {
+  "box.tail0000.ts.net:443": {
+   "Handlers": {
+    "/": {
+     "Proxy": "http://127.0.0.1:3000"
+    },
+    "/files": {
+     "Path": "/home/sam/public"
+    }
+   }
+  },
+  "box.tail0000.ts.net:8443": {
+   "Handlers": {
+    "/": {
+     "Text": "hello"
+    }
+   }
+  }
+ },
+ "AllowFunnel": {
+  "box.tail0000.ts.net:443": true
+ },
+ "Foreground": {
+  "s1": {
+   "TCP": {
+    "9000": {
+     "TCPForward": "127.0.0.1:9000"
+    }
+   }
+  }
+ }
+}

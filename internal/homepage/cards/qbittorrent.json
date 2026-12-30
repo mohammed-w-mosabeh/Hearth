@@ -1,0 +1,20 @@
+{
+  "id": "qbittorrent",
+  "name": "qBittorrent",
+  "inputs": [
+    {"id": "user"},
+    {"id": "password", "secret": true}
+  ],
+  "login": {"path": "/api/v2/auth/login", "form": {"username": "{user}", "password": "{password}"}, "cookies": true},
+  "requests": [
+    {"path": "/api/v2/transfer/info"},
+    {"path": "/api/v2/torrents/info?filter=downloading"}
+  ],
+  "fields": [
+    {"label": "download", "path": "dl_info_speed", "format": "bitrate", "scale": 8},
+    {"label": "upload", "path": "up_info_speed", "format": "bitrate", "scale": 8},
+    {"label": "downloading", "from": 1, "path": "", "op": "count"}
+  ],
+  "read_only": false,
+  "tested": "qbittorrentofficial/qbittorrent-nox:5.3.1-1"
+}

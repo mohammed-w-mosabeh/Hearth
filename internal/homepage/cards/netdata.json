@@ -1,0 +1,15 @@
+{
+  "id": "netdata",
+  "name": "Netdata",
+  "strip": ["/v3", "/v2", "/v1"],
+  "requests": [
+    {"path": "/api/v1/info"}
+  ],
+  "fields": [
+    {"label": "critical", "path": "alarms.critical", "bad": 1},
+    {"label": "warnings", "path": "alarms.warning", "warn": 1},
+    {"label": "normal", "path": "alarms.normal"}
+  ],
+  "read_only": false,
+  "tested": ""
+}

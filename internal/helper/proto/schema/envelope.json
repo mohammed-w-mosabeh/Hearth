@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:envelope",
+  "title": "envelope",
+  "description": "Hearth helper protocol v1: one JSON object per line, at most 64 KiB.",
+  "$defs": {
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1024
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object"
+        },
+        "event": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z]{0,63}$"
+        },
+        "v": {
+          "type": "integer",
+          "const": 1
+        }
+      },
+      "required": [
+        "v",
+        "event",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "args": {
+          "type": "object"
+        },
+        "cmd": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z]{0,63}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "v": {
+          "type": "integer",
+          "const": 1
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "cmd"
+      ],
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 1024
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "result": {
+          "type": "object"
+        },
+        "v": {
+          "type": "integer",
+          "const": 1
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "ok"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

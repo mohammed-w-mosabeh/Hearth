@@ -1,0 +1,33 @@
+[[cache]]
+id = "go.build-cache"
+name = "Go build cache"
+ecosystem = "go"
+category = "cache"
+paths = ["${GOCACHE:-$XDG_CACHE_HOME/go-build}"]
+label = "rebuild"
+confidence = "exact"
+clean = { kind = "tool_command", argv = ["go", "clean", "-cache"] }
+fallback = "hold"
+blocked_while_running = ["go"]
+restore_hint = "Go compiles again at the next build."
+source = "https://pkg.go.dev/cmd/go"
+verified_on = "2026-12-22"
+verified_by = "run"
+verified_with = "Go 1.27.5"
+
+[[cache]]
+id = "go.mod-cache"
+name = "Go modules"
+ecosystem = "go"
+category = "cache"
+paths = ["${GOMODCACHE:-$HOME/go/pkg/mod}"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "tool_command", argv = ["go", "clean", "-modcache"] }
+fallback = "hold"
+blocked_while_running = ["go", "gopls"]
+restore_hint = "Go downloads modules again at the next build."
+source = "https://pkg.go.dev/cmd/go"
+verified_on = "2026-12-22"
+verified_by = "run"
+verified_with = "Go 1.27.5"

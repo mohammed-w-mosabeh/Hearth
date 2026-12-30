@@ -1,0 +1,16 @@
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+flags		: fpu vme sse sse2
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+flags		: fpu vme sse sse2
+processor	: 2
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+flags		: fpu vme sse sse2
+processor	: 3
+vendor_id	: GenuineIntel
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+flags		: fpu vme sse sse2

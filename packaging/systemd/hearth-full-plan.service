@@ -1,0 +1,57 @@
+[Unit]
+Description=Hearth: work out what a full restore point would be or do
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# It may be needed many times in a row, which is no fault of its own.
+StartLimitIntervalSec=0
+# Started only by hearth-broker (docs/specs/plus.md C3, SECURITY S32).
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hearth-broker full-plan
+StateDirectory=hearth hearth/points
+StateDirectoryMode=0700
+RuntimeDirectory=hearth-full
+RuntimeDirectoryMode=0700
+StandardInput=null
+StandardError=journal
+UMask=0077
+TimeoutStartSec=20min
+Environment=LC_ALL=C GOMEMLIMIT=400MiB
+Nice=10
+IOSchedulingClass=idle
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+# It only reads. SYS_ADMIN: the disk with the points and the root without what
+# is mounted in it are opened in this unit's own mount namespace, read-only,
+# and extended attributes of the "trusted" kind are read. DAC_READ_SEARCH:
+# files of any owner are compared. SYS_PTRACE: the machine's own list of
+# mounts, /proc/1/mountinfo. The devices are for those mounts.
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_DAC_READ_SEARCH CAP_SYS_PTRACE
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelModules=yes
+RestrictSUIDSGID=yes
+SystemCallFilter=@system-service @mount
+AmbientCapabilities=
+PrivateNetwork=yes
+NoNewPrivileges=yes
+PrivateMounts=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+KeyringMode=private
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+DevicePolicy=closed
+DeviceAllow=block-* rw
+TasksMax=32
+MemoryMax=600M

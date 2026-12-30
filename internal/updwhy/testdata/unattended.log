@@ -1,0 +1,9 @@
+2026-12-23 12:00:02,196 INFO Checking if system is running on battery is skipped. Please install powermgmt-base package to check power status and skip installing updates when the system is running on battery.
+2026-12-23 12:00:02,197 INFO Checking if connection is metered is skipped. Please install python3-gi package to detect metered connections and skip downloading updates.
+2026-12-23 12:00:02,197 INFO Starting unattended upgrades script
+2026-12-23 12:00:02,197 INFO Allowed origins are: origin=Debian,codename=trixie,label=Debian, origin=Debian,codename=trixie,label=Debian-Security, origin=Debian,codename=trixie-security,label=Debian-Security, origin=Itest,label=Debian-Security
+2026-12-23 12:00:02,197 INFO Initial blacklist: 
+2026-12-23 12:00:02,197 INFO Initial whitelist (not strict): 
+2026-12-23 12:00:02,295 INFO Packages that will be upgraded: upd-sec
+2026-12-23 12:00:02,296 INFO Writing dpkg log to /var/log/unattended-upgrades/unattended-upgrades-dpkg.log
+2026-12-23 12:00:02,734 INFO All upgrades installed

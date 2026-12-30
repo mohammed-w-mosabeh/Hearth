@@ -1,0 +1,21 @@
+{
+  "id": "karakeep",
+  "name": "Karakeep",
+  "strip": ["/dashboard/bookmarks", "/dashboard", "/signin"],
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"Authorization": "Bearer {key}"},
+  "requests": [
+    {"path": "/api/v1/users/me/stats"}
+  ],
+  "fields": [
+    {"label": "bookmarks", "path": "numBookmarks"},
+    {"label": "favourites", "path": "numFavorites"},
+    {"label": "archived", "path": "numArchived"},
+    {"label": "tags", "path": "numTags"}
+  ],
+  "help": "User Settings > API Keys",
+  "read_only": false,
+  "tested": ""
+}

@@ -1,0 +1,33 @@
+[[cache]]
+id = "dotnet.nuget-packages"
+name = "NuGet packages"
+ecosystem = "dotnet"
+category = "cache"
+paths = ["${NUGET_PACKAGES:-$HOME/.nuget/packages}"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "tool_command", argv = ["dotnet", "nuget", "locals", "global-packages", "--clear"] }
+fallback = "hold"
+blocked_while_running = ["dotnet"]
+restore_hint = "dotnet restore downloads packages again."
+source = "https://learn.microsoft.com/en-us/nuget/consume-packages/managing-the-global-packages-and-cache-folders"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "NuGet documentation, main branch"
+
+[[cache]]
+id = "dotnet.nuget-http"
+name = "NuGet HTTP cache"
+ecosystem = "dotnet"
+category = "cache"
+paths = ["${NUGET_HTTP_CACHE_PATH:-$XDG_DATA_HOME/NuGet/v3-cache}"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "tool_command", argv = ["dotnet", "nuget", "locals", "http-cache", "--clear"] }
+fallback = "hold"
+blocked_while_running = ["dotnet"]
+restore_hint = "dotnet restore downloads package lists again."
+source = "https://learn.microsoft.com/en-us/nuget/consume-packages/managing-the-global-packages-and-cache-folders"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "NuGet documentation, main branch"

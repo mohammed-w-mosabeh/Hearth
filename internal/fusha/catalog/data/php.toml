@@ -1,0 +1,15 @@
+[[cache]]
+id = "php.composer"
+name = "Composer cache"
+ecosystem = "php"
+category = "cache"
+paths = ["${COMPOSER_CACHE_DIR:-$XDG_CACHE_HOME/composer}"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "tool_command", argv = ["composer", "clear-cache"] }
+fallback = "hold"
+restore_hint = "Composer downloads packages again on the next install."
+source = "https://getcomposer.org/doc/03-cli.md"
+verified_on = "2026-12-22"
+verified_by = "run"
+verified_with = "Composer 2.8.12"

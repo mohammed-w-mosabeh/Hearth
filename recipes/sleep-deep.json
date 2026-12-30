@@ -1,0 +1,26 @@
+{
+  "id": "sleep-deep",
+  "version": 1,
+  "title": "Use deep sleep (S3) instead of modern standby",
+  "match": {
+    "distro": "debian>=12"
+  },
+  "symptom": {
+    "probe": "sleep",
+    "finding": "sleep_shallow"
+  },
+  "risk": "boot",
+  "takes": "reboot",
+  "steps": [
+    {
+      "kernel_param": {
+        "param": "mem_sleep_default=deep"
+      }
+    }
+  ],
+  "verify_probe": "sleep",
+  "sources": [
+    "https://docs.kernel.org/admin-guide/kernel-parameters.html",
+    "https://docs.kernel.org/admin-guide/pm/sleep-states.html"
+  ]
+}

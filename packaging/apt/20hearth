@@ -1,0 +1,11 @@
+// Hearth's config history (docs/SECURITY-INVARIANTS.md S29): record /etc
+// before and after packages change, so that a change is known as a package's.
+// It never makes apt fail or wait for long, and does nothing once Hearth is
+// removed. To switch it off, empty this file.
+DPkg::Pre-Invoke { "if [ -d /run/systemd/system ] && [ -e /usr/lib/systemd/system/hearth-config-snapshot.service ]; then timeout 20 systemctl start hearth-config-snapshot.service >/dev/null 2>&1 || true; fi"; };
+DPkg::Post-Invoke { "if [ -d /run/systemd/system ] && [ -e /usr/lib/systemd/system/hearth-config-snapshot.service ]; then timeout 20 systemctl start hearth-config-snapshot.service >/dev/null 2>&1 || true; fi"; };
+// Hearth's restore points (S31): only once you agreed to it in Hearth. The
+// script ends after 20 seconds and never fails.
+DPkg::Pre-Install-Pkgs { "/usr/lib/hearth/apt-hook 2>/dev/null || true; cat >/dev/null 2>&1 || true"; };
+DPkg::Tools::Options::/usr/lib/hearth/apt-hook::Version "3";
+DPkg::Post-Invoke { "if [ -e /var/lib/hearth/points/open ] && [ -d /run/systemd/system ]; then timeout 10 systemctl start --no-block hearth-point-health.service >/dev/null 2>&1 || true; fi"; };

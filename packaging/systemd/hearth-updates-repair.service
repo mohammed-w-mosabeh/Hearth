@@ -1,0 +1,22 @@
+[Unit]
+Description=Hearth: finish what dpkg left half done
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# It may be needed many times in a row, which is no fault of its own.
+StartLimitIntervalSec=0
+# Started only by hearth-broker, after polkit asked for the password
+# (docs/specs/plus.md C2, SECURITY S30).
+
+[Service]
+Type=oneshot
+# Existing settings files stay as they are. The package's own version is left
+# beside them and shows on the Config history page.
+ExecStart=/usr/bin/dpkg --force-confdef --force-confold --configure -a
+Environment=LC_ALL=C.UTF-8 DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l
+StandardInput=null
+# Only the broker reads it, to say why it failed.
+StandardOutput=truncate:/var/lib/hearth/updates-repair.log
+StandardError=inherit
+TimeoutStartSec=30min
+# dpkg runs the packages' maintainer scripts as root, and those may touch
+# any part of the system, so the usual sandbox would break them. What bounds
+# this unit is its fixed command line: it installs nothing new.

@@ -1,0 +1,19 @@
+{
+  "id": "prowlarr",
+  "name": "Prowlarr",
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"X-Api-Key": "{key}"},
+  "requests": [
+    {"path": "/api/v1/indexer"},
+    {"path": "/api/v1/health"}
+  ],
+  "fields": [
+    {"label": "indexers", "path": "", "op": "count"},
+    {"label": "problems", "from": 1, "path": "", "warn": 1, "op": "count"}
+  ],
+  "help": "Settings > General > API Key",
+  "read_only": false,
+  "tested": "linuxserver/prowlarr:3.2.1"
+}

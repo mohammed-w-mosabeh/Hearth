@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:StartKernelOnce",
+  "title": "StartKernelOnce",
+  "description": "Start an installed kernel at the next boot only. Asks for the administrator's password.",
+  "x-hearth-helpers": [
+    "fixd"
+  ],
+  "$defs": {
+    "args": {
+      "type": "object",
+      "properties": {
+        "kernel": {
+          "type": "string",
+          "pattern": "^[0-9][A-Za-z0-9._+~-]{0,99}$"
+        }
+      },
+      "required": [
+        "kernel"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "kernel": {
+          "type": "string",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "kernel"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

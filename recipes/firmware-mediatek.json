@@ -1,0 +1,27 @@
+{
+  "id": "firmware-mediatek",
+  "version": 1,
+  "title": "Install the firmware of MediaTek network and Bluetooth chips",
+  "match": {
+    "distro": "debian>=13"
+  },
+  "symptom": {
+    "probe": "drivers",
+    "finding": "firmware_missing",
+    "package": "firmware-mediatek"
+  },
+  "risk": "system",
+  "takes": "reboot",
+  "steps": [
+    {
+      "package_install": {
+        "name": "firmware-mediatek"
+      }
+    }
+  ],
+  "verify_probe": "drivers",
+  "sources": [
+    "https://packages.debian.org/stable/firmware-mediatek",
+    "https://wiki.debian.org/Firmware"
+  ]
+}

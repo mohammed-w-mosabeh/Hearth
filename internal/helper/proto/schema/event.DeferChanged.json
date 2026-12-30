@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:event:DeferChanged",
+  "title": "DeferChanged",
+  "description": "Background updates wait, or no longer do.",
+  "x-hearth-helpers": [
+    "netd"
+  ],
+  "$defs": {
+    "data": {
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "nm_uuid": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?$"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "apt",
+                  "snap",
+                  "software",
+                  "docker"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "held",
+                  "free",
+                  "none",
+                  "failed"
+                ]
+              }
+            },
+            "required": [
+              "source",
+              "state"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "active",
+        "nm_uuid",
+        "sources"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,51 @@
+[Unit]
+Description=Hearth: make a restore point
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# It may be needed many times in a row, which is no fault of its own.
+StartLimitIntervalSec=0
+# Started only by hearth-broker, before an update or when the user asks
+# (docs/specs/plus.md C3, SECURITY S31).
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hearth-broker point-make
+StateDirectory=hearth hearth/points
+StateDirectoryMode=0700
+StandardError=journal
+UMask=0077
+Environment=LC_ALL=C GOMEMLIMIT=200MiB
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=55min
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+# DAC_READ_SEARCH: installed files of any owner go into a package that is
+# packed again. SYS_PTRACE: which service listens on which port. SETUID,
+# SETGID, CHOWN, FOWNER, KILL: apt hands its downloads to its own user, _apt.
+# The network is for apt alone, which checks the signatures.
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_SYS_PTRACE CAP_SETUID CAP_SETGID CAP_CHOWN CAP_FOWNER CAP_KILL
+AmbientCapabilities=
+ProtectHome=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+SystemCallFilter=@chown @setuid
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=600M
+TasksMax=64

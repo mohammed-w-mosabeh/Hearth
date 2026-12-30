@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:SetProfile",
+  "title": "SetProfile",
+  "description": "Give a network its profile (default action, fail mode, rules with speed limits and caps per app) and data plan, and apply them if the network is current and Hissa is active on it.",
+  "x-hearth-helpers": [
+    "netd"
+  ],
+  "$defs": {
+    "args": {
+      "type": "object",
+      "properties": {
+        "nm_uuid": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "plan": {
+          "type": "object",
+          "properties": {
+            "cap_mb": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "start_day": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "start_day",
+            "cap_mb"
+          ],
+          "additionalProperties": false
+        },
+        "profile": {
+          "type": "object",
+          "properties": {
+            "default_action": {
+              "type": "string",
+              "enum": [
+                "allow",
+                "block"
+              ]
+            },
+            "defer_updates": {
+              "type": "boolean"
+            },
+            "fail_mode": {
+              "type": "string",
+              "enum": [
+                "open",
+                "closed"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "allow",
+                      "block",
+                      "throttle"
+                    ]
+                  },
+                  "cycle_mb": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "day_mb": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "key": {
+                    "type": "string",
+                    "pattern": "^(unknown|(desktop|flatpak|snap|unit|docker|cmd):[A-Za-z0-9][A-Za-z0-9._@+-]{0,119})$"
+                  },
+                  "rate_kb": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "session_mb": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "key",
+                  "action"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "name",
+            "default_action",
+            "fail_mode",
+            "rules",
+            "defer_updates"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "nm_uuid",
+        "profile",
+        "plan"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "applied": {
+          "type": "boolean"
+        },
+        "nm_uuid": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "nm_uuid",
+        "applied"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

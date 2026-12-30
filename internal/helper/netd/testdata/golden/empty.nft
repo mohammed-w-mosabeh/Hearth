@@ -1,0 +1,129 @@
+table inet hissa {
+	flags owner
+	counter fwd-in {
+	}
+	counter fwd-out {
+	}
+	counter fwd-drop {
+	}
+	counter unknown-in {
+	}
+	counter unknown-out {
+	}
+	counter unknown-drop {
+	}
+
+	chain v-unknown {
+		counter name "unknown-out" accept
+	}
+
+	chain r-unknown {
+		counter name "unknown-in"
+		accept
+	}
+
+	chain v-fwd {
+		counter name "fwd-out" accept
+	}
+
+	chain r-fwd {
+		counter name "fwd-in"
+		accept
+	}
+
+	chain out {
+		type filter hook output priority 300; policy accept;
+		oifname != "enx0a1b2c3d4e5f" accept
+		jump out-l16
+		jump out-l15
+		jump out-l14
+		jump out-l13
+		jump out-l12
+		jump out-l11
+		jump out-l10
+		jump out-l9
+		jump out-l8
+		jump out-l7
+		jump out-l6
+		jump out-l5
+		jump out-l4
+		jump out-l3
+		jump out-l2
+		jump out-l1
+		meta l4proto 1 counter name "unknown-out" accept
+		meta l4proto 2 counter name "unknown-out" accept
+		meta l4proto 58 counter name "unknown-out" accept
+		udp sport 68 udp dport 67 counter name "unknown-out" accept
+		udp sport 546 udp dport 547 counter name "unknown-out" accept
+		ct mark & 0xffff0000 != 0x00000000 counter name "unknown-out" accept
+		jump v-unknown
+	}
+
+	chain out-l16 {
+	}
+
+	chain out-l15 {
+	}
+
+	chain out-l14 {
+	}
+
+	chain out-l13 {
+	}
+
+	chain out-l12 {
+	}
+
+	chain out-l11 {
+	}
+
+	chain out-l10 {
+	}
+
+	chain out-l9 {
+	}
+
+	chain out-l8 {
+	}
+
+	chain out-l7 {
+	}
+
+	chain out-l6 {
+	}
+
+	chain out-l5 {
+	}
+
+	chain out-l4 {
+	}
+
+	chain out-l3 {
+	}
+
+	chain out-l2 {
+	}
+
+	chain out-l1 {
+	}
+
+	chain in {
+		type filter hook input priority -150; policy accept;
+		iifname != "enx0a1b2c3d4e5f" accept
+		jump in-apps
+		jump r-unknown
+	}
+
+	chain in-apps {
+	}
+
+	chain fwd-out {
+		type filter hook forward priority 300; policy accept;
+		oifname "enx0a1b2c3d4e5f" jump v-fwd
+	}
+
+	chain fwd-in {
+		type filter hook forward priority -150; policy accept;
+		iifname "enx0a1b2c3d4e5f" jump r-fwd
+	}
+}

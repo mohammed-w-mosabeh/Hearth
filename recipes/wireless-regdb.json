@@ -1,0 +1,27 @@
+{
+  "id": "wireless-regdb",
+  "version": 1,
+  "title": "Install the Wi-Fi rules of each country",
+  "match": {
+    "distro": "debian>=12"
+  },
+  "symptom": {
+    "probe": "drivers",
+    "finding": "firmware_missing",
+    "package": "wireless-regdb"
+  },
+  "risk": "system",
+  "takes": "reboot",
+  "steps": [
+    {
+      "package_install": {
+        "name": "wireless-regdb"
+      }
+    }
+  ],
+  "verify_probe": "drivers",
+  "sources": [
+    "https://packages.debian.org/stable/wireless-regdb",
+    "https://wiki.debian.org/Firmware"
+  ]
+}

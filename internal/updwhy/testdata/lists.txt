@@ -1,0 +1,23 @@
+Package files:
+ 100 /var/lib/dpkg/status
+     release a=now
+ 100 http://127.0.0.1:8199/back trixie-backports/main amd64 Packages
+     release o=Itest,a=trixie-backports,n=trixie-backports,l=Itest,c=main,b=amd64
+     origin 127.0.0.1
+ 500 http://127.0.0.1:8199/security trixie-security/main amd64 Packages
+     release o=Itest,a=trixie-security,n=trixie-security,l=Debian-Security,c=main,b=amd64
+     origin 127.0.0.1
+ 500 http://127.0.0.1:8199/main trixie/main amd64 Packages
+     release o=Itest,a=trixie,n=trixie,l=Itest,c=main,b=amd64
+     origin 127.0.0.1
+ 500 https://deb.debian.org/debian-security trixie-security/main amd64 Packages
+     release v=13,o=Debian,a=stable-security,n=trixie-security,l=Debian-Security,c=main,b=amd64
+     origin deb.debian.org
+ 500 https://deb.debian.org/debian trixie-updates/main amd64 Packages
+     release v=13-updates,o=Debian,a=stable-updates,n=trixie-updates,l=Debian,c=main,b=amd64
+     origin deb.debian.org
+ 500 https://deb.debian.org/debian trixie/main amd64 Packages
+     release v=13.8,o=Debian,a=stable,n=trixie,l=Debian,c=main,b=amd64
+     origin deb.debian.org
+Pinned packages:
+     upd-pinned -> 1.0 with priority 1001

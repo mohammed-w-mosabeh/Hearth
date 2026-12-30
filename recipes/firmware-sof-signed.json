@@ -1,0 +1,27 @@
+{
+  "id": "firmware-sof-signed",
+  "version": 1,
+  "title": "Install the sound firmware (SOF) of Intel laptops",
+  "match": {
+    "distro": "debian>=12"
+  },
+  "symptom": {
+    "probe": "drivers",
+    "finding": "firmware_missing",
+    "package": "firmware-sof-signed"
+  },
+  "risk": "system",
+  "takes": "reboot",
+  "steps": [
+    {
+      "package_install": {
+        "name": "firmware-sof-signed"
+      }
+    }
+  ],
+  "verify_probe": "drivers",
+  "sources": [
+    "https://packages.debian.org/stable/firmware-sof-signed",
+    "https://wiki.debian.org/Firmware"
+  ]
+}

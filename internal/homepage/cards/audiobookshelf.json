@@ -1,0 +1,21 @@
+{
+  "id": "audiobookshelf",
+  "name": "Audiobookshelf",
+  "strip": ["/login", "/audiobookshelf"],
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"Authorization": "Bearer {key}"},
+  "requests": [
+    {"path": "/api/libraries"},
+    {"path": "/api/me/listening-stats"}
+  ],
+  "fields": [
+    {"label": "libraries", "path": "libraries", "op": "count"},
+    {"label": "listened", "from": 1, "path": "totalTime", "format": "duration"},
+    {"label": "today", "from": 1, "path": "today", "format": "duration"}
+  ],
+  "help": "Settings > API Keys",
+  "read_only": false,
+  "tested": "advplyr/audiobookshelf:3.0.1"
+}

@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Privileged actions of hearth-broker (SECURITY S11). Every privileged
+     broker method asks polkit for one of these for the calling process.
+     Docker control and remove are separate so an administrator can relax
+     one with a polkit rule and keep the other. -->
+<policyconfig>
+  <vendor>Hearth</vendor>
+  <vendor_url>https://github.com/mohammed-w-mosabeh/hearth</vendor_url>
+  <action id="org.hearth.broker.manage">
+    <description>Make changes to the system through Hearth</description>
+    <message>Authentication is required to let Hearth change the system</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.docker.control">
+    <description>Start, stop and pause Docker containers, tag and pull images through Hearth</description>
+    <message>Authentication is required to let Hearth control Docker</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.docker.compose">
+    <description>Pull and recreate a Docker Compose project through Hearth</description>
+    <message>Authentication is required to update this Compose project</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.docker.remove">
+    <description>Remove Docker containers, images, networks and volumes through Hearth</description>
+    <message>Authentication is required to let Hearth remove Docker data</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.packages.hold">
+    <description>Hold or unhold Debian packages through Hearth</description>
+    <message>Authentication is required to let Hearth hold or unhold a package</message>
+    <icon_name>system-software-install</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <!-- Uninstall completely (SECURITY S16k): one check covers one uninstall's
+       steps as root, which the broker keeps for 30 minutes; no keep. -->
+  <action id="org.hearth.packages.uninstall">
+    <description>Uninstall a program completely through Hearth</description>
+    <message>Authentication is required to let Hearth uninstall a program completely</message>
+    <icon_name>system-software-install</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <!-- Putting back what an uninstall archived (SECURITY S16l). -->
+  <action id="org.hearth.packages.restore">
+    <description>Restore files an uninstall archived through Hearth</description>
+    <message>Authentication is required to let Hearth restore files an uninstall archived</message>
+    <icon_name>system-software-install</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <!-- Root scheduled jobs (SECURITY S13): a job's script runs as root. -->
+  <action id="org.hearth.space.clean">
+    <description>Free disk space through Hearth</description>
+    <message>Authentication is required to let Hearth clean the package cache, the system journal or the core dumps</message>
+    <icon_name>drive-harddisk</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.space.read">
+    <description>Measure the whole disk through Hearth</description>
+    <message>Authentication is required to let Hearth measure every folder on this disk and find deleted files that are still open</message>
+    <icon_name>drive-harddisk</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.jobs.manage">
+    <description>Create, change, run or remove scheduled jobs that run as root through Hearth</description>
+    <message>Authentication is required to manage a scheduled job that runs as root</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <!-- A shell inside a container (SECURITY S12a): the password every
+       time, never kept. -->
+  <action id="org.hearth.docker.exec">
+    <description>Open a shell inside a Docker container through Hearth</description>
+    <message>Authentication is required to open a shell inside a container</message>
+    <icon_name>utilities-terminal</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <!-- A disk self-test (SECURITY S16f): keeps the data, slows the disk. -->
+  <action id="org.hearth.disk.selftest">
+    <description>Start a disk self-test through Hearth</description>
+    <message>Authentication is required to let Hearth start a disk self-test</message>
+    <icon_name>drive-harddisk</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.battery.threshold">
+    <description>Limit how far the battery charges through Hearth</description>
+    <message>Authentication is required to let Hearth change the battery charge limit</message>
+    <icon_name>battery</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.lynis.run">
+    <description>Run a Lynis security audit, or schedule one, through Hearth</description>
+    <message>Authentication is required to let Hearth run a security audit</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.firewall.manage">
+    <description>Change the firewall through Hearth</description>
+    <message>Authentication is required to let Hearth change the firewall</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.units.override">
+    <description>Change how a system service runs through Hearth</description>
+    <message>Authentication is required to change a system service's limits</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.config.undo">
+    <description>Put a file of /etc back as it was through Hearth</description>
+    <message>Authentication is required to change system settings back</message>
+    <icon_name>dialog-warning</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.backup.system">
+    <description>Set up, open or restore the system's backup through Hearth</description>
+    <message>Authentication is required for the backup of the system</message>
+    <icon_name>dialog-password</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.restore.rollback">
+    <description>Go back to a restore point through Hearth</description>
+    <message>Authentication is required to go back to a restore point</message>
+    <icon_name>dialog-warning</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.restore.manage">
+    <description>Change or delete restore points through Hearth</description>
+    <message>Authentication is required to change restore points</message>
+    <icon_name>dialog-warning</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.updates.repair">
+    <description>Finish what an interrupted package change left half done, through Hearth</description>
+    <message>Authentication is required to repair the package system</message>
+    <icon_name>dialog-warning</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.samba.join">
+    <description>Let this account share folders in the local network, through Hearth</description>
+    <message>Authentication is required to let your account share folders</message>
+    <icon_name>folder-remote</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.samba.password">
+    <description>Set the password for this account&apos;s shared folders, through Hearth</description>
+    <message>Authentication is required to set your password for shared folders</message>
+    <icon_name>folder-remote</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.stack.deploy">
+    <description>Deploy or update an app through Hearth</description>
+    <message>Authentication is required to deploy or update this app</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.stack.control">
+    <description>Start, stop or restart an app through Hearth</description>
+    <message>Authentication is required to start, stop or restart this app</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.stack.grant">
+    <description>Let Hearth stop an app by itself, when a mode is switched on with nobody there</description>
+    <message>Authentication is required to let Hearth stop this app by itself for 90 days</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.stack.remove">
+    <description>Remove an app through Hearth</description>
+    <message>Authentication is required to remove this app</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.stack.secrets">
+    <description>Set or reveal an app's secrets through Hearth</description>
+    <message>Authentication is required to set or reveal this app's secrets</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.stack.danger">
+    <description>Deploy or update an app with danger flags through Hearth</description>
+    <message>Authentication is required to run this app with the danger flags it names</message>
+    <icon_name>dialog-warning</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.stack.backup">
+    <description>Back up an app through Hearth</description>
+    <message>Authentication is required to back up this app</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.stack.restore">
+    <description>Restore an app from a backup through Hearth</description>
+    <message>Authentication is required to restore this app, overwriting its volumes</message>
+    <icon_name>dialog-warning</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="org.hearth.tabib.boot">
+    <description>Change how the machine starts through Hearth</description>
+    <message>Authentication is required to change how this machine starts</message>
+    <icon_name>dialog-warning</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

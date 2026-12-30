@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:event:UnitSeen",
+  "title": "UnitSeen",
+  "description": "An app key appeared for the first time this session.",
+  "x-hearth-helpers": [
+    "netd"
+  ],
+  "$defs": {
+    "data": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^(unknown|(desktop|flatpak|snap|unit|docker|cmd):[A-Za-z0-9][A-Za-z0-9._@+-]{0,119})$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "desktop",
+            "flatpak",
+            "snap",
+            "unit",
+            "docker",
+            "cmd",
+            "unknown"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "key",
+        "kind",
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:ListApps",
+  "title": "ListApps",
+  "description": "Known app keys with live counters for the current metered session.",
+  "x-hearth-helpers": [
+    "netd"
+  ],
+  "$defs": {
+    "args": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "apps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "allow",
+                  "block",
+                  "throttle",
+                  "essential"
+                ]
+              },
+              "blocked": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "capped": {
+                "type": "string",
+                "enum": [
+                  "session",
+                  "day",
+                  "cycle"
+                ]
+              },
+              "cycle": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "day": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "in": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^(unknown|(desktop|flatpak|snap|unit|docker|cmd):[A-Za-z0-9][A-Za-z0-9._@+-]{0,119})$"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "desktop",
+                  "flatpak",
+                  "snap",
+                  "unit",
+                  "docker",
+                  "cmd",
+                  "unknown"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "once": {
+                "type": "boolean"
+              },
+              "out": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "scopes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "key",
+              "kind",
+              "name",
+              "in",
+              "out",
+              "scopes",
+              "action",
+              "blocked"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "session_started_at": {
+          "type": "string",
+          "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+(Z|[+-][0-9:]+))?$"
+        }
+      },
+      "required": [
+        "session_started_at",
+        "apps"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

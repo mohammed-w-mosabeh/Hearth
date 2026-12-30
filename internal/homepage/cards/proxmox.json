@@ -1,0 +1,21 @@
+{
+  "id": "proxmox",
+  "name": "Proxmox VE",
+  "inputs": [
+    {"id": "user"},
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"Authorization": "PVEAPIToken={user}={key}"},
+  "requests": [
+    {"path": "/api2/json/cluster/resources"}
+  ],
+  "fields": [
+    {"label": "running", "path": "data[?status=running]", "op": "count"},
+    {"label": "stopped", "path": "data[?status=stopped]", "op": "count"},
+    {"label": "memory", "path": "data[?type=node].mem", "of": "data[?type=node].maxmem", "op": "sum", "format": "percent", "warn": 80, "bad": 95},
+    {"label": "nodes", "path": "data[?type=node]", "op": "count"}
+  ],
+  "help": "Datacenter > Permissions > API Tokens, role PVEAuditor; the name is user@realm!token",
+  "read_only": true,
+  "tested": ""
+}

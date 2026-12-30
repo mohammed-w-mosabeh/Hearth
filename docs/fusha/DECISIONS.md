@@ -1,0 +1,71 @@
+# Fusha decisions
+
+Made while building from `docs/specs/fusha.md`. Where the spec and `docs/SECURITY-INVARIANTS.md` differ, the invariants win.
+
+Owner decisions (2026-12-22): O-1 (run all phases in one go), O-2 (merge own work), O-3 (nothing with sudo on the owner's machine), and a direct go-ahead to push and merge onto `main`.
+
+- **D-001 Branches.** Phases are committed in order on the session's work branch. After a phase's gate passes, `main` is moved forward to it with a normal push. `git merge` and `gh pr` are denied in `.claude/settings.json`, so there are no `fusha/fNN` branches, pull requests or merge commits.
+- **D-002 Catalog format: TOML.** `github.com/BurntSushi/toml` is already used for modes. Next migration: 0034.
+- **D-003 Space advisor.** It exists. Fusha takes over the route `space` and keeps `files/trash` and `space/preview` working, since saved automations use them. The advisor's own page and routes go once Fusha covers them.
+- **D-004 Where work runs.** hearthd may not write to the home and is capped at 10% CPU and 80 MB. Scans and holds run as `hearthd fusha-scan` and `hearthd fusha-exec` in transient units of the user's systemd manager. The executor gets its plan from a file only hearthd writes, and checks every target again itself.
+- **D-005 Rule numbers.** S16e and S16f are taken (resource caps, disk health). Fusha's rules are S16m (deletes) and S16n (hold area).
+- **D-006 Jobs.** The hold expiry and the nightly scan run on a ticker in hearthd and catch up at the next start. The scheduler is for the owner's own scripts.
+- **D-007 Broker methods.** `apt.clean` and `journal.vacuum` exist and stay as they are: `apt-get clean` opens a folder a broker without capabilities cannot read (S16c), and the vacuum takes four fixed sizes. Fusha adds an age for the vacuum, and `space.scan_mount`, `space.deleted_open_files` and `space.coredump_clean`. Those three need capabilities, so each runs in a oneshot unit of its own, as S16g does.
+- **D-008 Bundle size.** About 2 KB is free under the 300 KB limit. The limit stays. Fusha's page replaces the current Space page, the map layout is own code instead of `d3-hierarchy`, and F2 measures what else has to shrink.
+- **D-009 Preview tokens.** Fusha's plans are stored rows with a token bound to the plan's hash, single use, 10 minutes. The shared registry's 2 minutes stay for everything else.
+- **D-010 Docker.** Docker access stays in the broker. Sizes come from a new read-only method there, not from the socket.
+- **D-011 GitHub's checks.** They did not start during the build. Each phase runs the full gate here instead, and the log says that GitHub's did not run.
+- **D-012 Official commands that delete data.** Six are not used, though the spec names four of them; `docs/research/fusha/catalog.md` has what each did when run. The entry holds the download folders instead.
+- **D-013 Catalog scope.** The TOML catalog covers folders in the home. apt, journal, core dumps and Docker have no folder the user may move, so their labels live with their code in F8 and F9.
+- **D-014 Tool variables.** A tool's own variable counts only when it points inside the home. A cache kept elsewhere is not cleaned.
+- **D-015 Direction: map and ledger.** The spec's default, kept after the research in `docs/research/fusha/ui.md`. Rings first, boxes on a click, the list always there. The map only shows; items are ticked in the ledger.
+- **D-016 Room in the bundle.** The build now shortens message keys that are only ever used as `t('key')`, and names style scopes by number. That made the bundle 13 KB smaller with nothing removed. `test/e2e/design/packed.mjs` compares the text of every page with the development build. Fusha's page loads on its first visit, as Hissa and Tabib do, and counts in the budget.
+- **D-017 Prototype.** The screens of F2 are the real components on invented answers, on the route `fusha` of the development server only. F3 ships them, see D-019.
+- **D-018 Keys.** `g s` is Services already, so Fusha keeps the Space advisor's `g v`. `r` opens the review.
+- **D-019 Route.** Fusha is the route `fusha`, beside the Space advisor. The advisor goes when Fusha does all it does (F9). A tab of Fusha appears when what it needs is built.
+- **D-020 Snapshot.** Gzip from the standard library, not zstd, which would be a new module. Only folders and files of 1 MB and more are stored, and projects and caches of any size; the rest counts in its folder. The file for 400,000 files is a few kilobytes. The map asks for three levels at most.
+- **D-021 API prefix.** `/api/v1/fusha/`, like Hissa and Tabib. The tables carry the same prefix, and store a target's time of creation beside its device and inode, since an inode number can be used again.
+- **D-022 Scan findings.** The scanner only measures. hearthd looks each target up again before it stores it, and offers only what belongs to the user and is reached through no link.
+- **D-023 Whole-disk scan.** `space.scan_mount` is a stream, so it reports progress and stops when the page's scan is cancelled. It answers with the same snapshot file the user's scan writes, folders only, six levels deep. It accepts a mount only if it is one of a file system on a local disk.
+- **D-024 One password.** Both read-only methods use `org.hearth.space.read` with `auth_admin_keep`, as the spec says, though `disk.smart` and others that only read ask nothing: these two show names from folders the user cannot open. Ghost space lists the user's own programs without a password and everybody's on a click.
+- **D-025 Growth.** Each day keeps df's figure per mount, and the sizes by kind on days with a scan of the home. The nightly scan is off until the owner turns it on.
+- **D-026 Gap bar.** Reserved blocks are not part of df's used figure. The bar shows them beside it, so it adds up to everything that is not free.
+- **D-027 One engine, one place.** The worker is `hearthd fusha-work` (D-004 called it `fusha-exec`). Previews use its `check`, so what a preview says is what the run will test again. The database rows are the manifest of the hold area.
+- **D-028 One bundle.** Fusha, Hissa and Tabib are no longer chunks of their own. hearthd serves the page to the same machine, and one file compresses 7 KB better than four.
+- **D-029 No permanent delete for want of a trash.** The spec lets an item without a trash on its file system be deleted for good. Fusha leaves it alone and says why; only what comes back by itself can skip the hold.
+- **D-030 Keys in packages.** Packages ship test certificates, so in a folder that a tool made only the names directly in it are compared with the key patterns. Everywhere else the whole tree is.
+- **D-031 Old installer.** Directly in Downloads, 30 days since both its date and its creation here: a download can keep the date it has on the server.
+- **D-032 Git without its own comparison.** `git status` and `git diff` run the clean filters a repository names, even with hooks off. Fusha asks for the index, the staged list and the untracked list, and compares size and date itself.
+- **D-033 When a project runs.** hearthd's sandbox cannot see what folder another program works in, so the scan's worker looks, once per scan, and again before each cleanup. A project seen running counts as active that day.
+- **D-034 Idle shells.** A shell or a terminal multiplexer that stands in a project does not lock it. Any other program does.
+- **D-035 Hints.** A hint is shown only on the folder its command brings back: `npm ci` is no way back to `.next`.
+- **D-036 Doubt keeps.** A `.hearth-keep` with a line Fusha cannot read keeps the whole project.
+- **D-037 A model is held, not removed by `hf`.** `hf cache rm model/x` of huggingface_hub 2.8.0 deleted another model when both held the same commit (tried with made-up repositories, twice). A whole model goes to the hold area as a folder. `hf` is used only for an old revision, and only if no other repository holds that commit.
+- **D-038 Ollama does not lock its models.** The spec has `ollama serve` lock its own cache. `ollama rm` needs that server, so a running one is no reason to refuse.
+- **D-039 Commands come last.** In a plan, what is held goes first and the tools' commands after it, since nothing brings back what a command removed.
+- **D-040 Editor data of another disk.** The storage of a folder outside the home is not called orphaned: the disk may just not be mounted.
+- **D-041 One line per folder.** An entry with several folders gives a finding for each, so each has its own check and its own way back. Folders under 1 MB are not listed.
+- **D-042 One password.** The three cleanups share `org.hearth.space.clean`, whose policy already keeps an authorization for a few minutes. No rule of ours extends it.
+- **D-043 apt in a unit.** The broker removed `*.deb` files itself before. `apt-get clean` also handles `partial/`, which needs capabilities; a unit of its own holds them, and the broker stays as it was.
+- **D-044 What was previewed runs.** A finding carries its limits (`system.journal?max_size_mb=500`). A setting changed after the preview makes the token invalid.
+- **D-045 Trash by date.** An item without a readable deletion date counts from its last change of status, so it is never taken for older than it is. What Fusha holds is left out of the figures and of the emptying.
+- **D-046 Unused runtimes.** Flatpak has no way to list them without removing them. Hearth reads the installed metadata: a runtime stays if any app, SDK, extension point or pin names it, whatever its branch. That leaves some that Flatpak would remove, and never the reverse.
+- **D-047 Kernels and packages.** Fusha only links them to Uninstall completely, which now also accepts a removed package with settings left.
+- **D-048 Keep.** The system's findings have no Keep button. Their settings say what stays.
+- **D-049 A named volume can go, alone.** Section 14 says named volumes are only shown, and its acceptance has them added one by one with a typed confirmation. The second holds: a "Delete…" button opens a review with that volume only, and its name is typed.
+- **D-050 Where an image came from.** Docker 29's store gives a digest to images built here, so a digest no longer means "downloads again". Hearth reads Docker's own record of a build. Where there is none, the image counts as built here. An image that was imported or loaded from a file cannot be told from a pulled one.
+- **D-051 All of the old build cache.** The same store calls nearly every record shared, whether an image holds it or not, and a plain prune then removes next to nothing. Fusha asks for all of it, limited by age, and shows the shared part apart since it may not come back.
+- **D-052 The Space advisor is gone.** `#/space` leads to Fusha. Saved automations keep `files/trash` and `space/preview`; the second now reports the last scan. `space/trash`, `space/empty-trash`, `space/apt-clean` and `space/journal-vacuum` had only that page as a caller. Caches the catalog does not know are listed from 10 MB, as heuristic, never preselected and always held.
+- **D-053 Log limits.** Docker sets them when a container is made, so Fusha cannot change one. An app made in Hearth takes `log_max_mb` in its spec, and an import keeps the limit it finds.
+- **D-054 A real Docker in the tests.** `make itest-docker` starts a Docker of its own in a throwaway container without network. The Debian container keeps its stand-in, which can also be hostile.
+- **D-055 Names of the actions.** Hearth's actions are `kind/name` with hyphens, so the spec's `space.prepare_plan` and `space.hold_rebuildable` are `space/prepare-plan` and `space/hold-rebuildable`. `space/preview` stays for automations saved before.
+- **D-056 A ready plan is a fresh list.** `space/prepare-plan` stores no plan: a plan's token belongs to the page that asked for it and lasts minutes. It scans, and the alert, Home and Ctrl+K open the page at `?q=review`, which previews what is ticked at that moment.
+- **D-057 Opt-in.** Without the setting "Let automations hold what rebuilds in idle projects", `space/hold-rebuildable` waits for approval as any other step does. With it, only projects' build output that comes back without a download is held.
+- **D-058 The scan in the CLI.** The command line tool has only a read-only token, which may not start a scan in hearthd. `hearth space scan` therefore walks the folder itself, prints what it found and keeps nothing.
+- **D-059 Home.** A disk over 90% with at least 1 GB that comes back gets a row that takes nothing off the health score. The rows for the disk alert and the forecast lead to Disk space too.
+- **D-060 Emergency screen.** Under 5% free, the overview opens with what comes back on that disk, largest first, and a button to review it without the hold. Files that do not come back are not in it.
+- **D-061 Numbers and `<bdi>`.** The spec asks for `<bdi>` around each number with a unit. Hearth's `data()` already puts the Unicode isolates U+2066 and U+2069 around them, which browsers treat the same way and which also work inside a translated sentence, an `aria-label` and a chart. No second way was added.
+- **D-062 Coverage as a user and as root.** Some refusals only a user that is not root meets, others only root can stage. The figures for the hold area are those of both runs together.
+- **D-063 Stop before the move.** Tests that fill the disk found two gaps, both closed: a file was moved even if its new place could not be noted first, and the worker's answer was removed even if the result could not be stored.
+- **D-064 What the gap holds.** The whole-disk scan runs as root, so other users' files are in the scanned total, as one figure per home, and not in the gap. What is left after deleted files and reserved blocks cannot be measured apart: snapshots, files that a mount hides, and what the scan could not read. The bar shows them as one part with that name.
+- **D-065 Details of a finding.** The inspector drawer opens a finding by its number (`inspect=find:<id>`), from the list the page already has. No endpoint was added.

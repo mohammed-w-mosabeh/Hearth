@@ -1,0 +1,134 @@
+[[cache]]
+id = "node.npm-cache"
+name = "npm cache"
+ecosystem = "node"
+category = "cache"
+paths = ["${npm_config_cache:-$HOME/.npm}/_cacache"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "tool_command", argv = ["npm", "cache", "clean", "--force"] }
+fallback = "hold"
+restore_hint = "npm downloads packages again on the next install."
+source = "https://docs.npmjs.com/cli/v12/commands/npm-cache"
+verified_on = "2026-12-22"
+verified_by = "run"
+verified_with = "npm 10.9.9"
+
+[[cache]]
+id = "node.pnpm-store"
+name = "pnpm store"
+ecosystem = "node"
+category = "cache"
+paths = ["${PNPM_HOME:-$XDG_DATA_HOME/pnpm}/store"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "tool_command", argv = ["pnpm", "store", "prune"], frees = "unused" }
+fallback = "hold"
+restore_hint = "pnpm downloads removed packages again when a project needs them."
+note = "Removes only packages no project uses. Projects link to the store, so what they use frees nothing."
+source = "https://pnpm.io/cli/store"
+verified_on = "2026-12-22"
+verified_by = "run"
+verified_with = "pnpm 12.30.1"
+
+[[cache]]
+id = "node.yarn-classic"
+name = "Yarn 1 cache"
+ecosystem = "node"
+category = "cache"
+paths = ["${YARN_CACHE_FOLDER:-$XDG_CACHE_HOME/yarn}/v6"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+restore_hint = "Yarn downloads packages again on the next install."
+note = "Held instead of running yarn cache clean: with a newer Yarn on the PATH the same command cleans something else."
+source = "https://classic.yarnpkg.com/en/docs/cli/cache"
+verified_on = "2026-12-22"
+verified_by = "run"
+verified_with = "yarn 1.22.22"
+
+[[cache]]
+id = "node.yarn-berry"
+name = "Yarn global cache"
+ecosystem = "node"
+category = "cache"
+paths = ["$HOME/.yarn/berry/cache"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+never_preselect = true
+restore_hint = "Run yarn install again in each project that uses it."
+note = "Plug'n'Play projects read packages straight from this folder and stop working until yarn install runs again."
+source = "https://yarnpkg.com/cli/cache/clean"
+verified_on = "2026-12-22"
+verified_by = "run"
+verified_with = "yarn 4.19.0"
+
+[[cache]]
+id = "node.bun-cache"
+name = "Bun cache"
+ecosystem = "node"
+category = "cache"
+paths = ["${BUN_INSTALL_CACHE_DIR:-$HOME/.bun/install/cache}"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "tool_command", argv = ["bun", "pm", "cache", "rm"] }
+fallback = "hold"
+blocked_by_path = ["${BUN_INSTALL_CACHE_DIR:-$HOME/.bun/install/cache}/links"]
+restore_hint = "Bun downloads packages again on the next install."
+note = "Locked while projects link to Bun's global store, which lives inside this folder."
+source = "https://bun.com/docs/pm/global-cache"
+verified_on = "2026-12-22"
+verified_by = "run"
+verified_with = "bun 1.5.0"
+
+[[cache]]
+id = "node.deno-cache"
+name = "Deno downloads"
+ecosystem = "node"
+category = "cache"
+paths = [
+  "${DENO_DIR:-$XDG_CACHE_HOME/deno}/npm",
+  "${DENO_DIR:-$XDG_CACHE_HOME/deno}/remote",
+  "${DENO_DIR:-$XDG_CACHE_HOME/deno}/gen",
+]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["deno"]
+restore_hint = "Deno downloads modules again on the next run."
+note = "deno clean is not used: it also deletes the localStorage and KV databases of your programs."
+source = "https://docs.deno.com/runtime/reference/cli/clean/"
+verified_on = "2026-12-22"
+verified_by = "run"
+verified_with = "deno 2.9.9"
+
+[[cache]]
+id = "node.node-gyp"
+name = "node-gyp headers"
+ecosystem = "node"
+category = "cache"
+paths = ["$XDG_CACHE_HOME/node-gyp"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+restore_hint = "node-gyp downloads the Node headers again at the next native build."
+source = "https://github.com/nodejs/node-gyp/blob/main/README.md"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "node-gyp 13.2.0"
+
+[[cache]]
+id = "node.electron"
+name = "Electron downloads"
+ecosystem = "node"
+category = "cache"
+paths = ["${electron_config_cache:-$XDG_CACHE_HOME/electron}"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+restore_hint = "Electron is downloaded again at the next install."
+source = "https://www.electronjs.org/docs/latest/tutorial/installation"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Electron documentation, main branch"

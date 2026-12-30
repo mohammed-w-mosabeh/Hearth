@@ -1,0 +1,50 @@
+[Unit]
+Description=Hearth: ask Samba who is connected, or set one Samba password
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# Started by hearth-samba.socket for each connection from hearth-broker
+# (docs/specs/plus.md C6, SECURITY S35). A password comes over the socket and
+# goes to smbpasswd's standard input; it is in no argument, file or log.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hearth-broker samba
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+Environment=LC_ALL=C
+UMask=0077
+TimeoutStartSec=45s
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+# Samba's own files belong to root, so no capability is needed. Its databases
+# take locks even to be read, hence the write access.
+CapabilityBoundingSet=
+ReadWritePaths=-/var/lib/samba -/var/cache/samba -/run/samba -/var/log/samba
+# Samba's programs do not start when they cannot list the network interfaces;
+# netlink in an empty network of its own (PrivateNetwork) is enough for that.
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+IPAddressDeny=any
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+MemoryMax=128M
+TasksMax=16

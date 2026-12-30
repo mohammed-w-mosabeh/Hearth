@@ -1,0 +1,63 @@
+[Unit]
+Description=Hearth network helper (Hissa)
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# Its own socket is created at start; /run/hearth, /var/lib/hearth/netd and
+# the audit log come from tmpfiles.d/hearth.conf.
+After=systemd-tmpfiles-setup.service
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/hearth-netd
+Restart=on-failure
+RestartSec=2s
+# Root, with group hearth as its primary group: the socket it creates is
+# root:hearth, and 0660 from the start (UMask), with no chown.
+User=root
+Group=hearth
+UMask=0117
+
+# --- Hardening (docs/specs/hissa-tabib.md 5.9; SECURITY S26) ---
+# Only CAP_NET_ADMIN (table inet hissa over netlink) and CAP_BPF (the later
+# cgroup_skb backend, unused so far).
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_BPF
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=strict
+# Its socket, its state (networks.json, state.json, control.json, hold.json, usage) and the shared audit
+# log. "-": the state directory may not exist yet on an upgrade before
+# tmpfiles ran.
+ReadWritePaths=/run/hearth /var/log/hearth -/var/lib/hearth/netd
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+# Read-only cgroupfs: it only reads cgroup.procs and watches directories.
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+# It reads /proc/<pid>/comm (world-readable, no CAP_SYS_PTRACE) to name a
+# terminal or session scope, and /proc/self/net/arp and mountinfo.
+ProcSubset=pid
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources @mount
+SystemCallErrorNumber=EPERM
+# Unix: its socket and the system bus (NetworkManager). Netlink: nftables.
+# No IP socket: it never talks to the network.
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+IPAddressDeny=any
+# Resource budget (spec 5.5): under 15 MB idle unmetered, 20 MB metered.
+MemoryMax=48M
+CPUQuota=10%
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target

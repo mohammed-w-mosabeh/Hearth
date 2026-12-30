@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:ListFixes",
+  "title": "ListFixes",
+  "description": "Fixes with their restore points, the newest first.",
+  "x-hearth-helpers": [
+    "fixd"
+  ],
+  "$defs": {
+    "args": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "fixes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "created_at": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "error": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "packages": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "paths": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rebooted": {
+                "type": "boolean"
+              },
+              "recipe": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "reverted_at": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "risk": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "system",
+                  "boot"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "applying",
+                  "trial",
+                  "applied",
+                  "verified",
+                  "reverted",
+                  "reverting",
+                  "failed"
+                ]
+              },
+              "takes": {
+                "type": "string",
+                "enum": [
+                  "now",
+                  "login",
+                  "reboot"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "user_audio": {
+                "type": "boolean"
+              },
+              "verify": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "id",
+              "recipe",
+              "version",
+              "title",
+              "risk",
+              "takes",
+              "verify",
+              "state",
+              "created_at",
+              "reverted_at",
+              "paths",
+              "packages",
+              "rebooted",
+              "user_audio",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "fixes"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

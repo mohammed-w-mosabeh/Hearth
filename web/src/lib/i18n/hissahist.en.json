@@ -1,0 +1,19 @@
+{
+  "hissahist.title": "History",
+  "hissahist.network": "Network",
+  "hissahist.older": "Earlier cycle",
+  "hissahist.newer": "Later cycle",
+  "hissahist.range": "{from} to {to}",
+  "hissahist.total": "{total} used: {down} down, {up} up",
+  "hissahist.plan": "{total} of {cap} used: {down} down, {up} up",
+  "hissahist.chart": "Data used per day, {from} to {to}. The most in a day was {most}, on {day}.",
+  "hissahist.day": "{day}: {total} ({down} down, {up} up)",
+  "hissahist.none": "Nothing was counted in this cycle.",
+  "hissahist.apps": "Apps that used the most",
+  "hissahist.table": "Show the days as a table",
+  "hissahist.col.day": "Day",
+  "hissahist.col.down": "Down",
+  "hissahist.col.up": "Up",
+  "hissahist.col.total": "Total",
+  "hissahist.failed": "The history could not be read."
+}

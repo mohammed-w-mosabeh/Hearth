@@ -1,0 +1,12 @@
+Hit:1 http://127.0.0.1:8199/main trixie InRelease
+Hit:2 http://127.0.0.1:8199/security trixie-security InRelease
+Get:3 http://127.0.0.1:8199/back trixie-backports InRelease [1393 B]
+Err:3 http://127.0.0.1:8199/back trixie-backports InRelease
+  Sub-process /usr/bin/sqv returned an error code (1), error message is: Verifying signature:            Message has been manipulated
+Fetched 1393 B in 0s (43.0 kB/s)
+Reading package lists...
+W: An error occurred during the signature verification. The repository is not updated and the previous index files will be used. OpenPGP signature verification failed: http://127.0.0.1:8199/back trixie-backports InRelease: Sub-process /usr/bin/sqv returned an error code (1), error message is: Verifying signature:            Message has been manipulated
+W: Failed to fetch http://127.0.0.1:8199/back/dists/trixie-backports/InRelease  Sub-process /usr/bin/sqv returned an error code (1), error message is: Verifying signature:            Message has been manipulated
+W: Some index files failed to download. They have been ignored, or old ones used instead.
+Fetched 1393 B in 0s (40.5 kB/s)
+Reading package lists...

@@ -1,0 +1,21 @@
+{
+  "id": "linkwarden",
+  "name": "Linkwarden",
+  "strip": ["/dashboard", "/login"],
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"Authorization": "Bearer {key}"},
+  "requests": [
+    {"path": "/api/v1/collections"},
+    {"path": "/api/v1/tags"}
+  ],
+  "fields": [
+    {"label": "links", "path": "response[*]._count.links", "op": "sum"},
+    {"label": "collections", "path": "response", "op": "count"},
+    {"label": "tags", "from": 1, "path": "response", "op": "count"}
+  ],
+  "help": "Settings > Access Tokens",
+  "read_only": false,
+  "tested": ""
+}

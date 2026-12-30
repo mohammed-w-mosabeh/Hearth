@@ -1,0 +1,26 @@
+{
+  "id": "fingerprint-service",
+  "version": 1,
+  "title": "Install the fingerprint service",
+  "match": {
+    "distro": "debian>=12"
+  },
+  "symptom": {
+    "probe": "fingerprint",
+    "finding": "fprintd_missing"
+  },
+  "risk": "system",
+  "takes": "now",
+  "steps": [
+    {
+      "package_install": {
+        "name": "fprintd"
+      }
+    }
+  ],
+  "verify_probe": "fingerprint",
+  "sources": [
+    "https://packages.debian.org/stable/fprintd",
+    "https://wiki.debian.org/SecurityManagement/fingerprint%20authentication"
+  ]
+}

@@ -1,0 +1,29 @@
+[[cache]]
+id = "browsers.playwright"
+name = "Playwright browsers"
+ecosystem = "browsers"
+category = "cache"
+paths = ["${PLAYWRIGHT_BROWSERS_PATH:-$XDG_CACHE_HOME/ms-playwright}/*"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+restore_hint = "npx playwright install downloads the browser again."
+source = "https://playwright.dev/docs/browsers"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Playwright documentation, main branch"
+
+[[cache]]
+id = "browsers.puppeteer"
+name = "Puppeteer browsers"
+ecosystem = "browsers"
+category = "cache"
+paths = ["${PUPPETEER_CACHE_DIR:-$XDG_CACHE_HOME/puppeteer}/*"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+restore_hint = "npx puppeteer browsers install downloads the browser again."
+source = "https://pptr.dev/guides/configuration"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Puppeteer, main branch"

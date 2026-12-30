@@ -1,0 +1,39 @@
+[Unit]
+Description=Hearth: rebuild udev's hardware database for a hardware fix
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# Started only by hearth-fixd and hearth-tabib, for a Tabib fix or its undo
+# (docs/specs/hissa-tabib.md 5.7, SECURITY S26).
+
+[Service]
+Type=oneshot
+# --usr, as Debian's own udev package does: a database in /etc would hide
+# every later update of the packaged one.
+ExecStart=/usr/bin/systemd-hwdb --usr update
+ExecStart=/usr/bin/udevadm control --reload
+ExecStart=/usr/bin/udevadm trigger --subsystem-match=input --action=change --settle
+TimeoutStartSec=3min
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+# Not PrivateNetwork: the kernel announces devices on a netlink socket of the
+# main network namespace, and --settle waits for that. Netlink and local
+# sockets are all it can open.
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+IPAddressDeny=any
+ProtectSystem=strict
+ReadWritePaths=/usr/lib/udev
+CapabilityBoundingSet=
+AmbientCapabilities=

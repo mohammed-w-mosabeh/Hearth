@@ -1,0 +1,15 @@
+{
+  "id": "caddy",
+  "name": "Caddy",
+  "requests": [
+    {"path": "/reverse_proxy/upstreams"}
+  ],
+  "fields": [
+    {"label": "upstreams", "path": "", "op": "count"},
+    {"label": "requests", "path": "[*].num_requests", "op": "sum"},
+    {"label": "failures", "path": "[*].fails", "op": "sum", "bad": 1}
+  ],
+  "help": "admin",
+  "read_only": false,
+  "tested": "caddy:2.11.9-alpine"
+}

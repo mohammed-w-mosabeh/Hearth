@@ -1,0 +1,19 @@
+{
+  "id": "paperless",
+  "name": "Paperless-ngx",
+  "strip": ["/dashboard", "/accounts/login"],
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"Authorization": "Token {key}"},
+  "requests": [
+    {"path": "/api/statistics/"}
+  ],
+  "fields": [
+    {"label": "documents", "path": "documents_total"},
+    {"label": "inbox", "path": "documents_inbox"}
+  ],
+  "help": "My Profile > API Auth Token",
+  "read_only": false,
+  "tested": ""
+}

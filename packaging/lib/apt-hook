@@ -1,0 +1,10 @@
+#!/bin/sh
+# apt starts this before it changes packages (/etc/apt/apt.conf.d/20hearth).
+# It records a restore point, if that was agreed to in Hearth, and whatever
+# happens it lets apt go on: it ends after 20 seconds, reads all that apt
+# writes, and always succeeds (docs/SECURITY-INVARIANTS.md S31).
+if [ -e /var/lib/hearth/points/hook ]; then
+	timeout -k 1 19 /usr/bin/hearth-broker point-hook >/dev/null 2>&1
+fi
+cat >/dev/null 2>&1
+exit 0

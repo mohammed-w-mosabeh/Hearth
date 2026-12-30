@@ -1,0 +1,9 @@
+Package: fprintd
+Status: install ok installed
+
+Package: fwupd
+Status: install ok installed
+
+Package: intel-microcode
+Status: install ok installed
+

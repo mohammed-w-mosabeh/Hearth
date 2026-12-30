@@ -1,0 +1,111 @@
+[[cache]]
+id = "desktop.thumbnails"
+name = "Thumbnails"
+ecosystem = "desktop"
+category = "thumbnail"
+paths = ["$XDG_CACHE_HOME/thumbnails"]
+label = "rebuild"
+confidence = "exact"
+clean = { kind = "hold" }
+restore_hint = "The file manager makes them again."
+source = "https://specifications.freedesktop.org/thumbnail/latest/"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "freedesktop thumbnail specification"
+
+[[cache]]
+id = "desktop.firefox"
+name = "Firefox cache"
+ecosystem = "desktop"
+category = "browser_cache"
+paths = ["$XDG_CACHE_HOME/mozilla/firefox/*/cache2"]
+label = "rebuild"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["firefox", "firefox-esr"]
+restore_hint = "Pages load a little slower the first time."
+note = "Only the page cache. Your profile, logins and history are not touched."
+source = "https://github.com/mozilla-firefox/firefox/blob/main/toolkit/xre/nsXREDirProvider.cpp"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Firefox, main branch"
+
+[[cache]]
+id = "desktop.chrome"
+name = "Chrome cache"
+ecosystem = "desktop"
+category = "browser_cache"
+paths = [
+  "$XDG_CACHE_HOME/google-chrome/*/Cache",
+  "$XDG_CACHE_HOME/google-chrome/*/Code Cache",
+]
+label = "rebuild"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["chrome"]
+restore_hint = "Pages load a little slower the first time."
+note = "Only the page cache. Your profile, logins and history are not touched."
+source = "https://github.com/chromium/chromium/blob/main/docs/user_data_dir.md"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Chromium, main branch"
+
+[[cache]]
+id = "desktop.chromium"
+name = "Chromium cache"
+ecosystem = "desktop"
+category = "browser_cache"
+paths = [
+  "$XDG_CACHE_HOME/chromium/*/Cache",
+  "$XDG_CACHE_HOME/chromium/*/Code Cache",
+]
+label = "rebuild"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["chromium"]
+restore_hint = "Pages load a little slower the first time."
+note = "Only the page cache. Your profile, logins and history are not touched."
+source = "https://github.com/chromium/chromium/blob/main/docs/user_data_dir.md"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Chromium, main branch"
+
+[[cache]]
+id = "desktop.brave"
+name = "Brave cache"
+ecosystem = "desktop"
+category = "browser_cache"
+paths = [
+  "$XDG_CACHE_HOME/BraveSoftware/Brave-Browser/*/Cache",
+  "$XDG_CACHE_HOME/BraveSoftware/Brave-Browser/*/Code Cache",
+]
+label = "rebuild"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["brave"]
+restore_hint = "Pages load a little slower the first time."
+note = "Only the page cache. Your profile, logins and history are not touched."
+source = "https://github.com/chromium/chromium/blob/main/docs/user_data_dir.md"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Chromium, main branch"
+
+[[cache]]
+id = "desktop.edge"
+name = "Edge cache"
+ecosystem = "desktop"
+category = "browser_cache"
+paths = [
+  "$XDG_CACHE_HOME/microsoft-edge/*/Cache",
+  "$XDG_CACHE_HOME/microsoft-edge/*/Code Cache",
+]
+label = "rebuild"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["msedge"]
+restore_hint = "Pages load a little slower the first time."
+note = "Only the page cache. Your profile, logins and history are not touched."
+source = "https://github.com/chromium/chromium/blob/main/docs/user_data_dir.md"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "Chromium, main branch"

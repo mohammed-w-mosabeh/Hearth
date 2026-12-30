@@ -1,0 +1,47 @@
+[Unit]
+Description=Hearth: work out what going back would do
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# It may be needed many times in a row, which is no fault of its own.
+StartLimitIntervalSec=0
+# Started only by hearth-broker (SECURITY S31). It changes no package.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hearth-broker point-plan
+StateDirectory=hearth hearth/points
+StateDirectoryMode=0700
+StandardError=journal
+UMask=0077
+Environment=LC_ALL=C
+TimeoutStartSec=5min
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+# It asks apt for a simulation and writes the answer into Hearth's folder.
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectHome=yes
+PrivateNetwork=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+SystemCallFilter=~@privileged @resources
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+MemoryMax=400M
+TasksMax=32

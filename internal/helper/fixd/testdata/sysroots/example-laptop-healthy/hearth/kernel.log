@@ -1,0 +1,6 @@
+microcode: Current revision: 0x00000436
+platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+iwlwifi 0000:00:14.3: Direct firmware load for iwlwifi-so-a0-gf-a0-92.ucode failed with error -2
+iwlwifi 0000:00:14.3: loaded firmware version 89.4d42c933.0 so-a0-gf-a0-89.ucode op_mode iwlmvm
+iwlwifi 0000:00:14.3: firmware: failed to load iwl-debug-yoyo.bin (-2)
+Bluetooth: hci0: Found device firmware: intel/ibt-0040-0041.sfi

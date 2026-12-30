@@ -1,0 +1,11 @@
+[Unit]
+Description=Hearth: see every hour whether the system's backup or its tests are due
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

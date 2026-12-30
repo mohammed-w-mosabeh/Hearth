@@ -1,0 +1,86 @@
+[[cache]]
+id = "editors.vscode-cache"
+name = "VS Code caches"
+ecosystem = "editors"
+category = "editor"
+paths = [
+  "$XDG_CONFIG_HOME/Code/Cache",
+  "$XDG_CONFIG_HOME/Code/CachedData",
+  "$XDG_CONFIG_HOME/Code/Code Cache",
+  "$XDG_CONFIG_HOME/Code/GPUCache",
+]
+label = "rebuild"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["code"]
+restore_hint = "VS Code makes them again at the next start."
+source = "https://github.com/microsoft/vscode/blob/main/src/vs/platform/environment/common/environmentService.ts"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "VS Code, main branch"
+
+[[cache]]
+id = "editors.vscode-vsix"
+name = "VS Code extension downloads"
+ecosystem = "editors"
+category = "editor"
+paths = ["$XDG_CONFIG_HOME/Code/CachedExtensionVSIXs"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["code"]
+restore_hint = "Downloaded again only if an extension is reinstalled."
+source = "https://github.com/microsoft/vscode/blob/main/src/vs/platform/environment/common/environmentService.ts"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "VS Code, main branch"
+
+[[cache]]
+id = "editors.nvm-versions"
+name = "Node versions (nvm)"
+ecosystem = "editors"
+category = "version_manager"
+paths = ["${NVM_DIR:-$HOME/.nvm}/versions/node/*"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+blocked_while_running = ["node"]
+never_preselect = true
+restore_hint = "nvm install brings the version back, without its global packages."
+source = "https://github.com/nvm-sh/nvm"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "nvm, master branch"
+
+[[cache]]
+id = "editors.pyenv-versions"
+name = "Python versions (pyenv)"
+ecosystem = "editors"
+category = "version_manager"
+paths = ["${PYENV_ROOT:-$HOME/.pyenv}/versions/*"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+never_preselect = true
+restore_hint = "pyenv install builds the version again, without its packages."
+source = "https://github.com/pyenv/pyenv/blob/master/COMMANDS.md"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "pyenv, master branch"
+
+[[cache]]
+id = "editors.rustup-toolchains"
+name = "Rust toolchains (rustup)"
+ecosystem = "editors"
+category = "version_manager"
+paths = ["${RUSTUP_HOME:-$HOME/.rustup}/toolchains/*"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "report", argv = ["rustup", "toolchain", "uninstall"] }
+never_preselect = true
+restore_hint = "rustup toolchain install brings the toolchain back."
+note = "Shown only. rustup keeps its own records, so remove a toolchain with its command."
+source = "https://github.com/rust-lang/rustup/blob/main/doc/user-guide/src/concepts/toolchains.md"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "rustup, main branch"

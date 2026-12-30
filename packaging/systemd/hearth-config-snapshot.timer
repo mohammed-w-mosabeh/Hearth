@@ -1,0 +1,11 @@
+[Unit]
+Description=Hearth: record what changed in /etc, every hour
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

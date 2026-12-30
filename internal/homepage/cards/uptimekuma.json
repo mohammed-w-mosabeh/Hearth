@@ -1,0 +1,18 @@
+{
+  "id": "uptimekuma",
+  "name": "Uptime Kuma",
+  "strip": ["/dashboard"],
+  "inputs": [
+    {"id": "slug"}
+  ],
+  "requests": [
+    {"path": "/api/status-page/heartbeat/{slug}"}
+  ],
+  "fields": [
+    {"label": "up", "path": "heartbeatList[*][-1].status", "op": "count", "is": "1"},
+    {"label": "down", "path": "heartbeatList[*][-1].status", "op": "count", "is": "0", "bad": 1}
+  ],
+  "help": "Status Pages: make one, and give its short name here",
+  "read_only": false,
+  "tested": "louislam/uptime-kuma:2.5.13-slim"
+}

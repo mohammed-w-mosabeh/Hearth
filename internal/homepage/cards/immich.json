@@ -1,0 +1,21 @@
+{
+  "id": "immich",
+  "name": "Immich",
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"x-api-key": "{key}"},
+  "requests": [
+    {"path": "/api/server/statistics"}
+  ],
+  "fields": [
+    {"label": "photos", "path": "photos"},
+    {"label": "videos", "path": "videos"},
+    {"label": "used", "path": "usage", "format": "bytes"},
+    {"label": "users", "path": "usageByUser", "op": "count"}
+  ],
+  "help": "Account Settings > API Keys, permission server.statistics",
+  "read_only": true,
+  "every": 300,
+  "tested": ""
+}

@@ -1,0 +1,5 @@
+Get:1 http://127.0.0.1:8199/main trixie InRelease [1387 B]
+Get:2 http://127.0.0.1:8199/security trixie-security InRelease [1415 B]
+Get:3 http://127.0.0.1:8199/back trixie-backports InRelease [1393 B]
+Fetched 4195 B in 0s (130 kB/s)
+Reading package lists...

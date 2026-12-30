@@ -1,0 +1,20 @@
+{
+  "id": "plex",
+  "name": "Plex",
+  "strip": ["/web"],
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"X-Plex-Token": "{key}"},
+  "requests": [
+    {"path": "/status/sessions"},
+    {"path": "/library/sections"}
+  ],
+  "fields": [
+    {"label": "playing", "path": "MediaContainer.size"},
+    {"label": "libraries", "from": 1, "path": "MediaContainer.size"}
+  ],
+  "help": "support.plex.tv: Finding an authentication token",
+  "read_only": false,
+  "tested": ""
+}

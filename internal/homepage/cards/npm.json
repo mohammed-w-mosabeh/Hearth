@@ -1,0 +1,22 @@
+{
+  "id": "npm",
+  "name": "Nginx Proxy Manager",
+  "strip": ["/login", "/nginx/proxy"],
+  "inputs": [
+    {"id": "user"},
+    {"id": "password", "secret": true}
+  ],
+  "headers": {"Authorization": "Bearer {token}"},
+  "login": {"path": "/api/tokens", "json": {"identity": "{user}", "secret": "{password}"}, "take": {"token": "token"}},
+  "requests": [
+    {"path": "/api/nginx/proxy-hosts"}
+  ],
+  "fields": [
+    {"label": "hosts", "path": "", "op": "count"},
+    {"label": "on", "path": "[?enabled]", "op": "count"},
+    {"label": "off", "path": "[?!enabled]", "op": "count"}
+  ],
+  "help": "Users: add one that may only view",
+  "read_only": true,
+  "tested": ""
+}

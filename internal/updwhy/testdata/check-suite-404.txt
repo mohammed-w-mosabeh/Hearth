@@ -1,0 +1,6 @@
+Ign:1 http://127.0.0.1:8199/main bookworm-gone InRelease
+Hit:2 http://127.0.0.1:8199/main trixie InRelease
+Err:3 http://127.0.0.1:8199/main bookworm-gone Release
+  404  File not found [IP: 127.0.0.1 8199]
+Reading package lists...
+E: The repository 'http://127.0.0.1:8199/main bookworm-gone Release' does not have a Release file.

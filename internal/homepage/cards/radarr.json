@@ -1,0 +1,21 @@
+{
+  "id": "radarr",
+  "name": "Radarr",
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"X-Api-Key": "{key}"},
+  "requests": [
+    {"path": "/api/v3/queue/status"},
+    {"path": "/api/v3/wanted/missing?pageSize=1"},
+    {"path": "/api/v3/health"}
+  ],
+  "fields": [
+    {"label": "queue", "path": "totalCount"},
+    {"label": "missing", "from": 1, "path": "totalRecords"},
+    {"label": "problems", "from": 2, "path": "", "warn": 1, "op": "count"}
+  ],
+  "help": "Settings > General > API Key",
+  "read_only": false,
+  "tested": "linuxserver/radarr:7.0.3"
+}

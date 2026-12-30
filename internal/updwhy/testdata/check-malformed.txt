@@ -1,0 +1,4 @@
+E: Malformed entry 1 in sources file /etc/apt/sources.list.d/bad.sources (Suite)
+E: The list of sources could not be read.
+/updrepo.sh: line 63: cd: /tmp/r/www/security/dists/trixie-security: No such file or directory
+sed: can't read /tmp/r/www/security/dists/trixie-security/InRelease: No such file or directory

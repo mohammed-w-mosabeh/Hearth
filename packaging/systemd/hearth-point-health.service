@@ -1,0 +1,48 @@
+[Unit]
+Description=Hearth: look at the system after an update
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# It may be needed many times in a row, which is no fault of its own.
+StartLimitIntervalSec=0
+# Started by apt's hook and by hearth-broker after an update for which there
+# is a restore point (SECURITY S31). It only looks.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hearth-broker point-health
+StateDirectory=hearth hearth/points
+StateDirectoryMode=0700
+StandardError=journal
+UMask=0077
+Environment=LC_ALL=C
+# It waits until apt is done, and services some time to fail.
+TimeoutStartSec=2h
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+# SYS_PTRACE and DAC_READ_SEARCH: which service listens on which port. The
+# network is for one question: does the name of the first source resolve?
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_SYS_PTRACE
+AmbientCapabilities=
+ProtectHome=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+SystemCallFilter=~@privileged @resources
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+MemoryMax=200M
+TasksMax=32

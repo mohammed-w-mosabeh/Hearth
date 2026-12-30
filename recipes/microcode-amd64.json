@@ -1,0 +1,27 @@
+{
+  "id": "microcode-amd64",
+  "version": 1,
+  "title": "Install AMD's processor microcode updates",
+  "match": {
+    "distro": "debian>=12"
+  },
+  "symptom": {
+    "probe": "drivers",
+    "finding": "microcode_missing",
+    "package": "amd64-microcode"
+  },
+  "risk": "system",
+  "takes": "reboot",
+  "steps": [
+    {
+      "package_install": {
+        "name": "amd64-microcode"
+      }
+    }
+  ],
+  "verify_probe": "drivers",
+  "sources": [
+    "https://packages.debian.org/stable/amd64-microcode",
+    "https://wiki.debian.org/Microcode"
+  ]
+}

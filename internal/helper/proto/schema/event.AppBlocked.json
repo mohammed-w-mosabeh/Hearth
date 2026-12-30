@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:event:AppBlocked",
+  "title": "AppBlocked",
+  "description": "An app without a rule was stopped by the profile's default.",
+  "x-hearth-helpers": [
+    "netd"
+  ],
+  "$defs": {
+    "data": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^(unknown|(desktop|flatpak|snap|unit|docker|cmd):[A-Za-z0-9][A-Za-z0-9._@+-]{0,119})$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "desktop",
+            "flatpak",
+            "snap",
+            "unit",
+            "docker",
+            "cmd",
+            "unknown"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "nm_uuid": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "session_started_at": {
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "nm_uuid",
+        "session_started_at",
+        "key",
+        "kind",
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

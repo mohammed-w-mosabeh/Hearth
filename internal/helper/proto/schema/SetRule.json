@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hearth:helper:SetRule",
+  "title": "SetRule",
+  "description": "Change one app's action in the profile a network already has, or for the current session only.",
+  "x-hearth-helpers": [
+    "netd"
+  ],
+  "$defs": {
+    "args": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "allow",
+            "block",
+            "default"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^(unknown|(desktop|flatpak|snap|unit|docker|cmd):[A-Za-z0-9][A-Za-z0-9._@+-]{0,119})$"
+        },
+        "nm_uuid": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "once": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "nm_uuid",
+        "key",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "applied": {
+          "type": "boolean"
+        },
+        "nm_uuid": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "nm_uuid",
+        "applied"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+ "Version": "1.58.2-t0123456789",
+ "TUN": true,
+ "BackendState": "Running",
+ "AuthURL": "",
+ "TailscaleIPs": [
+  "100.64.0.1",
+  "fd7a:115c:a1e0::1"
+ ],
+ "Self": {
+  "ID": "n1",
+  "PublicKey": "nodekey:0000000000000000000000000000000000000000000000000000000000000000",
+  "HostName": "box",
+  "DNSName": "box.tail0000.ts.net.",
+  "OS": "linux",
+  "UserID": 1,
+  "TailscaleIPs": [
+   "100.64.0.1",
+   "fd7a:115c:a1e0::1"
+  ],
+  "Addrs": null,
+  "CurAddr": "",
+  "Relay": "",
+  "RxBytes": 0,
+  "TxBytes": 0,
+  "Created": "0001-01-01T00:00:00Z",
+  "LastWrite": "0001-01-01T00:00:00Z",
+  "LastSeen": "0001-01-01T00:00:00Z",
+  "LastHandshake": "0001-01-01T00:00:00Z",
+  "Online": true,
+  "ExitNode": false,
+  "ExitNodeOption": false,
+  "Active": false,
+  "PeerAPIURL": null,
+  "InNetworkMap": false,
+  "InMagicSock": false,
+  "InEngine": false,
+  "KeyExpiry": "2026-12-27T14:00:00Z"
+ },
+ "Health": [
+  "Some peers are advertising routes but --accept-routes is false"
+ ],
+ "MagicDNSSuffix": "tail0000.ts.net",
+ "CurrentTailnet": {
+  "Name": "sam@example.com",
+  "MagicDNSSuffix": "tail0000.ts.net",
+  "MagicDNSEnabled": true
+ },
+ "CertDomains": null,
+ "Peer": {
+  "nodekey:3621ac2a7dfe94ef0eeede0df5ceafa910356d799debc10080ad53aea726b468": {
+   "ID": "n2",
+   "PublicKey": "nodekey:0000000000000000000000000000000000000000000000000000000000000000",
+   "HostName": "phone",
+   "DNSName": "phone.tail0000.ts.net.",
+   "OS": "android",
+   "UserID": 1,
+   "TailscaleIPs": [
+    "100.64.0.2",
+    "fd7a:115c:a1e0::2"
+   ],
+   "Addrs": null,
+   "CurAddr": "",
+   "Relay": "fra",
+   "RxBytes": 0,
+   "TxBytes": 0,
+   "Created": "0001-01-01T00:00:00Z",
+   "LastWrite": "0001-01-01T00:00:00Z",
+   "LastSeen": "2026-12-23T09:00:00Z",
+   "LastHandshake": "0001-01-01T00:00:00Z",
+   "Online": false,
+   "ExitNode": false,
+   "ExitNodeOption": false,
+   "Active": false,
+   "PeerAPIURL": null,
+   "InNetworkMap": false,
+   "InMagicSock": false,
+   "InEngine": false
+  },
+  "nodekey:3beb0a36946ac05fd3de83e8b41af277fc845042c3acdaba43f4df387ab52910": {
+   "ID": "n3",
+   "PublicKey": "nodekey:0000000000000000000000000000000000000000000000000000000000000000",
+   "HostName": "nas",
+   "DNSName": "nas.tail0000.ts.net.",
+   "OS": "linux",
+   "UserID": 9,
+   "TailscaleIPs": [
+    "100.64.0.3",
+    "fd7a:115c:a1e0::3"
+   ],
+   "Tags": [
+    "tag:server"
+   ],
+   "PrimaryRoutes": [
+    "192.168.7.0/24"
+   ],
+   "Addrs": null,
+   "CurAddr": "192.168.1.9:41641",
+   "Relay": "fra",
+   "RxBytes": 0,
+   "TxBytes": 0,
+   "Created": "0001-01-01T00:00:00Z",
+   "LastWrite": "0001-01-01T00:00:00Z",
+   "LastSeen": "0001-01-01T00:00:00Z",
+   "LastHandshake": "0001-01-01T00:00:00Z",
+   "Online": true,
+   "ExitNode": true,
+   "ExitNodeOption": true,
+   "Active": true,
+   "PeerAPIURL": null,
+   "InNetworkMap": false,
+   "InMagicSock": false,
+   "InEngine": false
+  },
+  "nodekey:6b5c5437e1b02810f0465abc94bee32512592562342defd8580ff985f392aa1e": {
+   "ID": "n4",
+   "PublicKey": "nodekey:0000000000000000000000000000000000000000000000000000000000000000",
+   "HostName": "lisas-laptop",
+   "DNSName": "lisas-laptop.tail0000.ts.net.",
+   "OS": "macOS",
+   "UserID": 2,
+   "TailscaleIPs": [
+    "100.64.0.4",
+    "fd7a:115c:a1e0::4"
+   ],
+   "Addrs": null,
+   "CurAddr": "",
+   "Relay": "nyc",
+   "RxBytes": 0,
+   "TxBytes": 0,
+   "Created": "0001-01-01T00:00:00Z",
+   "LastWrite": "0001-01-01T00:00:00Z",
+   "LastSeen": "0001-01-01T00:00:00Z",
+   "LastHandshake": "0001-01-01T00:00:00Z",
+   "Online": true,
+   "ExitNode": false,
+   "ExitNodeOption": false,
+   "Active": true,
+   "PeerAPIURL": null,
+   "InNetworkMap": false,
+   "InMagicSock": false,
+   "InEngine": false
+  }
+ },
+ "User": {
+  "1": {
+   "ID": 1,
+   "LoginName": "sam@example.com",
+   "DisplayName": "Sam",
+   "ProfilePicURL": "",
+   "Roles": []
+  },
+  "2": {
+   "ID": 2,
+   "LoginName": "lisa@example.com",
+   "DisplayName": "Lisa \u003cimg src=x\u003e",
+   "ProfilePicURL": "",
+   "Roles": []
+  }
+ },
+ "ClientVersion": {
+  "LatestVersion": "9.9.9",
+  "UrgentSecurityUpdate": true
+ }
+}

@@ -1,0 +1,76 @@
+[[cache]]
+id = "python.pip"
+name = "pip cache"
+ecosystem = "python"
+category = "cache"
+paths = ["${PIP_CACHE_DIR:-$XDG_CACHE_HOME/pip}"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "tool_command", argv = ["pip", "cache", "purge"] }
+fallback = "hold"
+restore_hint = "pip downloads packages again on the next install."
+source = "https://pip.pypa.io/en/stable/topics/caching/"
+verified_on = "2026-12-22"
+verified_by = "run"
+verified_with = "pip 26.3.1"
+
+[[cache]]
+id = "python.uv"
+name = "uv cache"
+ecosystem = "python"
+category = "cache"
+paths = ["${UV_CACHE_DIR:-$XDG_CACHE_HOME/uv}"]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "tool_command", argv = ["uv", "cache", "prune"], frees = "unused" }
+fallback = "none"
+blocked_while_running = ["uv", "uvx"]
+restore_hint = "uv downloads what it needs again."
+note = "Removes only unused entries. uv's documentation says the folder must never be changed by hand."
+source = "https://docs.astral.sh/uv/concepts/cache/"
+verified_on = "2026-12-22"
+verified_by = "run"
+verified_with = "uv 0.14.0"
+
+[[cache]]
+id = "python.poetry"
+name = "Poetry downloads"
+ecosystem = "python"
+category = "cache"
+paths = [
+  "${POETRY_CACHE_DIR:-$XDG_CACHE_HOME/pypoetry}/artifacts",
+  "${POETRY_CACHE_DIR:-$XDG_CACHE_HOME/pypoetry}/cache",
+]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "hold" }
+restore_hint = "Poetry downloads packages again on the next install."
+note = "The virtual environments in the same folder are not touched. poetry cache clear is not used: it leaves the downloads in place."
+source = "https://python-poetry.org/docs/configuration/"
+verified_on = "2026-12-22"
+verified_by = "run"
+verified_with = "Poetry 2.5.3"
+
+[[cache]]
+id = "python.conda"
+name = "Conda packages"
+ecosystem = "python"
+category = "cache"
+paths = [
+  "${CONDA_PKGS_DIRS:-$HOME/miniconda3/pkgs}",
+  "$HOME/anaconda3/pkgs",
+  "$HOME/miniforge3/pkgs",
+  "$HOME/.conda/pkgs",
+]
+label = "redownload"
+confidence = "exact"
+clean = { kind = "tool_command", argv = ["conda", "clean", "--all", "--yes"], frees = "unused" }
+fallback = "none"
+blocked_while_running = ["conda", "mamba"]
+never_preselect = true
+restore_hint = "Conda downloads packages again when an environment needs them."
+note = "Environments made with soft links into this folder would break. Conda uses hard links unless told otherwise."
+source = "https://docs.conda.io/projects/conda/en/stable/commands/clean.html"
+verified_on = "2026-12-22"
+verified_by = "source"
+verified_with = "conda, main branch"

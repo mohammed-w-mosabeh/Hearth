@@ -1,0 +1,17 @@
+[Unit]
+Description=Hearth: write the systemd-boot entry of the running kernel
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# Started only by hearth-fixd and hearth-tabib, for a Tabib fix that changes
+# how the machine starts, or its undo (docs/specs/hissa-tabib.md 5.7,
+# SECURITY S26).
+ConditionPathExists=/boot/vmlinuz-%v
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/kernel-install add %v /boot/vmlinuz-%v
+TimeoutStartSec=10min
+# kernel-install runs every plugin that packages have, the initramfs's among
+# them, and those write /boot. Its command is fixed; %v is this kernel.
+NoNewPrivileges=yes
+PrivateNetwork=yes
+ProtectHome=yes

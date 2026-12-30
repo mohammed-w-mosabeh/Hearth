@@ -1,0 +1,20 @@
+{
+  "id": "homeassistant",
+  "name": "Home Assistant",
+  "strip": ["/lovelace/0", "/lovelace"],
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"Authorization": "Bearer {key}"},
+  "requests": [
+    {"path": "/api/states"}
+  ],
+  "fields": [
+    {"label": "entities", "path": "", "op": "count"},
+    {"label": "on", "path": "[?state=on]", "op": "count"},
+    {"label": "unavailable", "path": "[?state=unavailable]", "op": "count"}
+  ],
+  "help": "Profile > Security > Long-lived access tokens",
+  "read_only": false,
+  "tested": ""
+}

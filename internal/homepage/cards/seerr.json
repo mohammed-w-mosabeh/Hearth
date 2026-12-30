@@ -1,0 +1,21 @@
+{
+  "id": "seerr",
+  "name": "Seerr",
+  "strip": ["/login"],
+  "inputs": [
+    {"id": "key", "secret": true}
+  ],
+  "headers": {"X-Api-Key": "{key}"},
+  "requests": [
+    {"path": "/api/v1/request/count"}
+  ],
+  "fields": [
+    {"label": "pending", "path": "pending", "warn": 1},
+    {"label": "approved", "path": "approved"},
+    {"label": "processing", "path": "processing"},
+    {"label": "available", "path": "available"}
+  ],
+  "help": "Settings > General > API Key",
+  "read_only": false,
+  "tested": "seerr/seerr:v3.5.2"
+}

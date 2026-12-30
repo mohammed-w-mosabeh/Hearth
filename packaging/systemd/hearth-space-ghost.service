@@ -1,0 +1,51 @@
+[Unit]
+Description=Hearth: find deleted files that are still open
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+# Started only by hearth-broker's space.deleted_open_files (SECURITY S16m). It reads names and
+# sizes, opens no file of anybody's, and writes its answer to the root-only
+# state directory, where the broker picks it up.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hearth-broker space-ghost
+StateDirectory=hearth
+StateDirectoryMode=0700
+StandardError=journal
+Environment=LC_ALL=C GOMEMLIMIT=200MiB
+UMask=0077
+Nice=19
+IOSchedulingClass=idle
+TimeoutStartSec=2min
+
+# --- Hardening (docs/SECURITY-INVARIANTS.md "systemd hardening") ---
+# CAP_SYS_PTRACE: reading the links in other users' /proc/<pid>/fd.
+# CAP_DAC_READ_SEARCH: listing that folder.
+CapabilityBoundingSet=CAP_SYS_PTRACE CAP_DAC_READ_SEARCH
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+ProtectKernelModules=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+MemoryMax=300M
+MemorySwapMax=0
+TasksMax=64

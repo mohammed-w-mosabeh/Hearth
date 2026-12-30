@@ -1,0 +1,14 @@
+# The helpers' audit log (SECURITY S26). The helpers open it for each
+# record, so a moved file needs no signal: the next record goes to the new
+# one, created with the same owner and mode.
+/var/log/hearth/audit.log {
+	su root hearth
+	weekly
+	rotate 12
+	maxsize 8M
+	compress
+	delaycompress
+	missingok
+	notifempty
+	create 0640 root hearth
+}

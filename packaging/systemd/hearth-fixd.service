@@ -1,0 +1,68 @@
+[Unit]
+Description=Hearth fix helper (Tabib)
+Documentation=https://github.com/mohammed-w-mosabeh/hearth
+Requires=hearth-fixd.socket
+After=hearth-fixd.socket
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/hearth-fixd
+# Started by its socket only; exits by itself after 60 s idle, so it is
+# never resident (spec 5.1).
+Restart=no
+UMask=0077
+
+# --- Hardening (docs/specs/hissa-tabib.md 5.9; SECURITY S26) ---
+# It reads sysfs, /proc, dpkg's status and the journal, asks UPower, fwupd
+# and fprintd over the system bus, and writes its audit log, the salt of the
+# machine hash, restore points, and drop-ins for a fix the user applied.
+# Root owns what it reads and writes, so that needs no capability.
+# CAP_WAKE_ALARM: the sleep test sets a timer that wakes the machine again.
+CapabilityBoundingSet=CAP_WAKE_ALARM
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/log/hearth -/var/lib/hearth/tabib
+# One folder per step type (internal/helper/fixd/fix). What changes more than
+# a file there (initramfs, hwdb, packages, /sys) is done by the fixed
+# hearth-fix-*.service units, which it starts with systemctl.
+ReadWritePaths=-/etc/modprobe.d -/etc/udev/hwdb.d -/etc/udev/rules.d -/etc/libinput
+ReadWritePaths=-/etc/wireplumber/wireplumber.conf.d -/etc/tmpfiles.d -/etc/systemd/system
+# Boot-level fixes: a menu entry for one trial start, then a drop-in.
+ReadWritePaths=-/etc/grub.d -/etc/default/grub.d -/etc/kernel/install.d
+ReadWritePaths=-/efi/loader/entries -/boot/loader/entries -/boot/efi/loader/entries
+ProtectHome=yes
+PrivateTmp=yes
+# Not PrivateDevices: the guided probes read key and touchpad events and take
+# one camera picture. Of all devices only those two kinds can be opened.
+DevicePolicy=closed
+DeviceAllow=char-input r
+DeviceAllow=char-video4linux rw
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+# Not ProtectClock: it would also take CAP_WAKE_ALARM. The clock is safe
+# without it: no CAP_SYS_TIME, no @clock call and no /dev/rtc.
+ProtectHostname=yes
+# No ProcSubset=pid: the probes read /proc/cpuinfo and
+# /proc/sys/kernel/osrelease, and journalctl -b reads the boot id.
+KeyringMode=private
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources @mount @clock
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+# apt-cache and apt-get -s hold the package lists in memory for a preview.
+MemoryMax=384M
+# A probe starts journalctl over the whole boot; 20% made that slow. The
+# helper is gone a minute after the run.
+CPUQuota=50%
+TasksMax=32
