@@ -1,10 +1,39 @@
-# Hearth
+<div align="center">
 
-A lightweight, local-first system manager and monitor for a single Debian desktop or laptop. One place for what Homepage, Portainer, btop, Cockpit, a cron UI and the GUI package manager each do in part.
+<img src=".github/social-preview.png" alt="Hearth: a light, local system manager for Debian" width="100%">
 
-![Home](docs/design/screens/home.dark.comfortable.ltr.jpg)
 
-Written and maintained by **Mohammed Mosabeh** ([@mohammed-w-mosabeh](https://github.com/mohammed-w-mosabeh)). Licensed under [Apache-2.0](LICENSE).
+**One local page for your Debian machine:** monitor it, manage it, free its disk and get it back when it breaks.
+
+[![Release](https://img.shields.io/github/v/release/mohammed-w-mosabeh/Hearth?color=f59e0b)](https://github.com/mohammed-w-mosabeh/Hearth/releases/latest)
+[![CI](https://github.com/mohammed-w-mosabeh/Hearth/actions/workflows/ci.yml/badge.svg)](https://github.com/mohammed-w-mosabeh/Hearth/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+![Debian 13](https://img.shields.io/badge/Debian-13%20amd64-a81d33)
+
+[**Download**](https://github.com/mohammed-w-mosabeh/Hearth/releases/latest) · [Screenshots](#screenshots) · [Features](#features) · [Security](#security-model) · [Install](#install)
+
+</div>
+
+It replaces parts of Homepage, Portainer, btop, Cockpit, a cron UI and the GUI package manager. It runs on `127.0.0.1` only, has no account and no telemetry, and speaks English and Arabic.
+
+## Screenshots
+
+<table>
+<tr>
+<td width="50%" align="center"><a href="docs/design/fusha/map.dark.ltr.jpg"><img src="docs/design/fusha/map.dark.ltr.jpg" alt="What fills the disk"></a><br><sub><b>What fills the disk</b></sub></td>
+<td width="50%" align="center"><a href="docs/design/plus/launcher.dark.ltr.jpg"><img src="docs/design/plus/launcher.dark.ltr.jpg" alt="Launcher"></a><br><sub><b>Launcher</b></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="docs/design/plus/restore.dark.ltr.jpg"><img src="docs/design/plus/restore.dark.ltr.jpg" alt="Restore points"></a><br><sub><b>Restore points</b></sub></td>
+<td width="50%" align="center"><a href="docs/design/plus/backups.dark.ltr.jpg"><img src="docs/design/plus/backups.dark.ltr.jpg" alt="Backups that test themselves"></a><br><sub><b>Backups that test themselves</b></sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="docs/design/plus/updates.dark.ltr.jpg"><img src="docs/design/plus/updates.dark.ltr.jpg" alt="Updates explained"></a><br><sub><b>Updates explained</b></sub></td>
+<td width="50%" align="center"><a href="docs/design/plus/permissions.dark.ltr.jpg"><img src="docs/design/plus/permissions.dark.ltr.jpg" alt="App permissions"></a><br><sub><b>App permissions</b></sub></td>
+</tr>
+</table>
+
+<p align="center"><sub>All screenshots use invented data.</sub></p>
 
 ## Features
 - **Monitor**: CPU, memory, disks, temperatures, fans, GPU, battery and network, live and with history, forecasts and event markers on every chart.
@@ -17,13 +46,9 @@ Written and maintained by **Mohammed Mosabeh** ([@mohammed-w-mosabeh](https://gi
 - **Automation**: scheduled jobs, alerts, Modes (one switch for a set of changes, reversible) and Automations (when, if, then) with a dry run over the last 7 days.
 - **Also**: a Home page with a health ring and tiles for your services, a terminal, Ctrl+K for everything, a local CLI, reports, and settings backup.
 
-More screenshots are in [`docs/design/screens/`](docs/design/screens/); every one is taken with invented data.
-
 ## If this machine broke now, what could you get back?
 
 Hearth answers that on its first page, and does the work behind the answer.
-
-![Restore points](docs/design/plus/restore.dark.ltr.jpg)
 
 - **Restore points**: before an update the old versions are kept, and the whole system before a large one. If a service stops working afterwards, you see its name, its log and the way back. `hearth-rescue` works when the desktop does not start.
 - **Backups that test themselves**: restic to a disk, a server or a cloud. Files really are restored each week and compared, so the page says "Last proven restore", not "last backup". The recovery kit works without Hearth.
@@ -31,8 +56,6 @@ Hearth answers that on its first page, and does the work behind the answer.
 - **Updates explained**: why an update did not arrive, and what the next one brings.
 
 ## Everything you host, one click away
-
-![Launcher](docs/design/plus/launcher.dark.ltr.jpg)
 
 - **Launcher**: type an address once. States, live numbers for 35 apps, and **Why?** when one does not open, with the fix. Imports Homepage, Dashy, Homer, Heimdall and bookmarks.
 - **App permissions**: what each Flatpak app can really reach, side doors included, with switches and an exact undo.
@@ -124,6 +147,8 @@ Go, and Svelte 5 + Vite + TypeScript for the UI, which is embedded in the binary
 | `make deb` | the `.deb` |
 
 Start with [`CONTRIBUTING.md`](CONTRIBUTING.md). The design is in [`docs/SPEC.md`](docs/SPEC.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/SECURITY-INVARIANTS.md`](docs/SECURITY-INVARIANTS.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md); the interface in [`docs/design/ember.md`](docs/design/ember.md).
+
+Written and maintained by **Mohammed Mosabeh** ([@mohammed-w-mosabeh](https://github.com/mohammed-w-mosabeh)).
 
 ## License
 Apache-2.0, Copyright (c) 2026 Mohammed Mosabeh. See [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
